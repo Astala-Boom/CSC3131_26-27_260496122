@@ -5,7 +5,7 @@
 }
 
 body {
-    padding: 2rem;
+    padding: 20px;
     background-color: #333;
     color: whitesmoke;
     min-height: 100vh;
@@ -14,11 +14,22 @@ body {
     align-items: center;
     gap: 2rem;
     font-size: 2rem;
+    max-width: 600px;
+    margin: 50px auto;
 }
 
-input,
-button {
-    font-size: 2rem;
-    padding: 1rem;
-    border-radius: 10px;
+.input_playlist {
+    width: 80%;
+    padding: 10px;
+}
+
+.error {
+    color: red;
+    margin-top: 20px;
+}
+
+.playlist {
+    margin-top: 30px;
+    border-top: 1px solid #ccc;
+    padding-top: 20px;
 }
