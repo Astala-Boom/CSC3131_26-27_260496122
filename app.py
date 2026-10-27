@@ -2,6 +2,7 @@ from flask import Flask, render_template, request
 from dotenv import load_dotenv
 from spotipy.oauth2 import SpotifyClientCredentials
 import spotipy
+import sqlite3
 import os
 import re
 
@@ -24,9 +25,33 @@ auth_manager = SpotifyClientCredentials(
 sp = spotipy.Spotify(auth_manager=auth_manager)
 
 
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_DIR = os.path.join(BASE_DIR, "instance")
+
+def db_connection(dataBaseFileName: str):
+    try:    
+        db_path = os.path.join(DB_DIR, f"{dataBaseFileName}.sqlite")
+        conn = sqlite3.connect(db_path)
+    except sqlite3.Error as e:
+        print(e)
+    return conn
+
+
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/track_id=<int:track_id>')
+def track(track_id):
+    conn = db_connection("Track")
+    cursor = conn.execute(f"SELECT * FROM track WHERE id={track_id}")
+    values = cursor.fetchall()
+    track_data = []
+    if(values):
+        track_data = dict(title=values[1], artists=values[2], genre=values[3], spotify_url=values[4])
+    return render_template('track.html', track_data=track_data)
+
 
 @app.route('/playlist', methods=['POST'])
 def get_playlist():

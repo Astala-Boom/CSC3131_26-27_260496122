@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist Spotify</title>
+    <link href="{{url_for('static', filename='styles/style.css')}}" rel="stylesheet" />
+</head>
+
+<body>
+    <h2>Track reader</h2>
+
+    {% if playlist_data %}
+    <div class="track">
+        <h1>Title: {{title}}</h1>
+        <p>Artists: {% for artist in artists %}{{artist}}{%if artist!=artists[-1]%}, {%endif%}{%endfor%}</p>
+        <p>Genre: {{genre}}</p>
+        <p href="{{spotify_url}}">Link to the Spotify track</p>
+    </div>
+    {% endif %}
+</body>
+
+</html>
