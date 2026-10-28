@@ -4,7 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Playlist Spotify</title>
+    <title>
+        {% if playlist_data %}
+        {{title}} - {{artist[0]}}
+        {%else%}
+        No data
+        {%endif%}
+    </title>
     <link href="{{url_for('static', filename='styles/style.css')}}" rel="stylesheet" />
 </head>
 
@@ -18,6 +24,8 @@
         <p>Genre: {{genre}}</p>
         <p href="{{spotify_url}}">Link to the Spotify track</p>
     </div>
+    {%else%}
+    <p class="error">The selected track does not exists</p>
     {% endif %}
 </body>
 
