@@ -1,8 +1,10 @@
 from flask import Flask, render_template, request
 from dotenv import load_dotenv
 from spotipy.oauth2 import SpotifyClientCredentials
+from pythonjsonlogger import jsonlogger
 import spotipy
 import sqlite3
+import logging
 import os
 import re
 
@@ -25,6 +27,16 @@ auth_manager = SpotifyClientCredentials(
 sp = spotipy.Spotify(auth_manager=auth_manager)
 
 
+#Logging to json managmenent
+for handler in app.logger.handlers[:]:
+    app.logger.removeHandler(handler)
+logHandler = logging.StreamHandler()
+formatter = jsonlogger.JsonFormatter('%(asctime)s %(name)s %(levelname)s %(message)s')
+logHandler.setFormatter(formatter)
+
+app.logger.addHandler(logHandler)
+app.logger.setLevel(logging.INFO)
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_DIR = os.path.join(BASE_DIR, "instance")
@@ -40,6 +52,7 @@ def db_connection(dataBaseFileName: str):
 
 @app.route('/')
 def index():
+    app.logger.info("Loading home page", extra={"user_ip": request.remote_addr})             ###if connected, show user id. Currently always show the IP adress
     return render_template('index.html')
 
 @app.route('/track_id=<int:track_id>')
