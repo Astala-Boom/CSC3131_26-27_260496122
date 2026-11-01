@@ -2,6 +2,7 @@ from flask import Flask, render_template, request
 from dotenv import load_dotenv
 from spotipy.oauth2 import SpotifyClientCredentials
 from pythonjsonlogger import jsonlogger
+from database_manager import add_user
 import spotipy
 import sqlite3
 import logging
@@ -45,6 +46,7 @@ def db_connection(dataBaseFileName: str):
     try:    
         db_path = os.path.join(DB_DIR, f"{dataBaseFileName}.sqlite")
         conn = sqlite3.connect(db_path)
+        conn.execute("PRAGMA foreign_key = ON")
     except sqlite3.Error as e:
         print(e)
     return conn
