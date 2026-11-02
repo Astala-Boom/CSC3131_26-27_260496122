@@ -12,6 +12,7 @@ DB_PATH = os.path.join(DB_DIR, "database.sqlite")
 def db_connection():
     os.makedirs(DB_DIR, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
@@ -66,13 +67,13 @@ def create_db():
         FOREIGN KEY (userId) REFERENCES user(id));"""
     ]
     conn = db_connection()
-    cursor = conn.cursor()
     for querry in creation_querries:
         try:
-            cursor.execute(querry)
+            conn.execute(querry)
         except Exception as e:
             print(f"Could not create table: {e}")
     conn.commit()
+    conn.close()
 
 
 
@@ -87,8 +88,7 @@ def add_user(
         raise ValueError(f"Invalid role: {role}")
     try:
         conn = db_connection()
-        cursor = conn.cursor()
-        cursor.execute("""
+        conn.execute("""
         INSERT INTO user (userName, firstName, lastName, email, hashedPwd, role)
         VALUES (?, ?, ?, ?, ?, ?);""",
         (username, first_name, last_name, email, generate_password_hash(password), role))
@@ -106,8 +106,7 @@ def add_track(
     genres: str | None = None):
     try:
         conn = db_connection()
-        cursor = conn.cursor()
-        cursor.execute("""
+        conn.execute("""
         INSERT INTO track (title, artists, genres, url)
         VALUES (?, ?, ?, ?);""",
         (title, artists, genres, url))
@@ -118,9 +117,9 @@ def add_track(
         conn.close()
 
 #Testing the BD
-create_db()
-add_user(username="Owner_260496122", first_name="Basile", last_name="Guémené", email="B.Guemene2@newcastle.ac.uk", password=generate_password_hash("azerty123"))
-add_track(title="Move as One (Official Thunderdome 2025 Anthem)", artists="Nosferatu;The Playah", genres="Hardcore;Hardstyle", url="https://open.spotify.com/track/3uljsRfJgrU0WnAbKXOQdZ?si=1bff751f158c449e")
-add_track(title="Loverdose", artists="Wanbs", url="https://open.spotify.com/track/6gb9RppaNsLof48ZTSYxhv?si=68c68cf416d6477e")
-add_track(title="I Could Be The One (Avicii Vs. Nicky Romero - Radio Edit)", artists="Avicii;Nicky Romero", genres="progressive-house;electro-house;dance-pop",url="https://open.spotify.com/track/1sh6lL6cmlcwhqZKGiKBua?si=25d3453b37e64e59")
-add_track(title="Liquor and Cigarettes (feat. ArrDee)", artists="Chase & Status;Hedex;ArrDee", genres="Drum&Bass;JumpUp", url="https://open.spotify.com/track/5etN0BsaiQlp0D6ltU4BX7?si=aad1597e82be41fa")
+#create_db()
+#add_user(username="Owner_260496122", first_name="Basile", last_name="Guémené", email="B.Guemene2@newcastle.ac.uk", password=generate_password_hash("azerty123"))
+#add_track(title="Move as One (Official Thunderdome 2025 Anthem)", artists="Nosferatu;The Playah", genres="Hardcore;Hardstyle", url="https://open.spotify.com/track/3uljsRfJgrU0WnAbKXOQdZ?si=1bff751f158c449e")
+#add_track(title="Loverdose", artists="Wanbs", url="https://open.spotify.com/track/6gb9RppaNsLof48ZTSYxhv?si=68c68cf416d6477e")
+#add_track(title="I Could Be The One (Avicii Vs. Nicky Romero - Radio Edit)", artists="Avicii;Nicky Romero", genres="progressive-house;electro-house;dance-pop",url="https://open.spotify.com/track/1sh6lL6cmlcwhqZKGiKBua?si=25d3453b37e64e59")
+#add_track(title="Liquor and Cigarettes (feat. ArrDee)", artists="Chase & Status;Hedex;ArrDee", genres="Drum&Bass;JumpUp", url="https://open.spotify.com/track/5etN0BsaiQlp0D6ltU4BX7?si=aad1597e82be41fa")

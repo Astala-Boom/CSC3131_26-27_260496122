@@ -33,3 +33,29 @@ body {
     border-top: 1px solid #ccc;
     padding-top: 20px;
 }
+
+.track-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+}
+
+.track {
+    width: 100%;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+.track h3 {
+    font-size: 1.4rem;
+}
+
+.track a {
+    color: lightblue;
+}

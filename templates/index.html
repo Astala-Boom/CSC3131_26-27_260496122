@@ -1,33 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Playlist Spotify</title>
-    <link href="{{url_for('static', filename='styles/style.css')}}" rel="stylesheet" />
-</head>
+{% block title %}
+Playlist Spotify
+{% endblock %}
 
-<body>
-    <h2>Playlist reader</h2>
-    <form action="/playlist" method="POST">
-        <input class="input_playlist" type="text" name="playlist_url"
-            placeholder="Paste the link of your playlist here">
-        <button type="submit" style="padding: 10px 20px;">Valider</button>
-    </form>
+{% block header %}
+<h2>Playlist reader</h2>
+{% endblock %}
 
-    {% if error %}
-    <p class="error">{{ error }}</p>
-    {% endif %}
+{% block content %}
+<form action="{{ url_for('get_playlist') }}" method="POST">
+    <input class="input_playlist" type="text" name="playlist_url" placeholder="Paste the link of your playlist here">
+    <button type="submit" style="padding: 10px 20px;">Search</button>
+</form>
 
-    {% if playlist_data %}
-    <div class="playlist">
-        <h3>🎵 {{ playlist_data.name }}</h3>
-        <p><strong>Créateur :</strong> {{ playlist_data.owner }}</p>
-        <p><strong>Nombre de titres :</strong> {{ playlist_data.total_tracks }}</p>
-        <p><strong>Description :</strong> {{ playlist_data.description or "Aucune description" }}</p>
-    </div>
-    {% endif %}
-</body>
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
 
-</html>
+{% if playlist_data %}
+<div class="playlist">
+    <h3>🎵 {{ playlist_data.name }}</h3>
+    <p><strong>Owner :</strong> {{ playlist_data.owner }}</p>
+    <p><strong>Tracks quantity :</strong> {{ playlist_data.total_tracks }}</p>
+    <p><strong>Description :</strong> {{ playlist_data.description or "No description" }}</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if playlist_data %}
+{{title}} - {{artist[0]}}
+{%else%}
+No data
+{%endif%}
+{% endblock %}
+
+{% block header %}
+<h2>Track reader</h2>
+{% endblock %}
+
+{% block content %}
+{% if playlist_data %}
+<div class="track">
+    <h1>Title: {{title}}</h1>
+    <p>Artists: {{artist}}</p>
+    <p>Genre: {{genre}}</p>
+    <p href="{{url}}">Link to the Spotify track</p>
+</div>
+{%else%}
+<p class="error">The selected track does not exists</p>
+{% endif %}
+{% endblock %}

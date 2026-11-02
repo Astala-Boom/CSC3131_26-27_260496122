@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}
+All Tracks
+{% endblock %}
+
+{% block header %}
+<h2>Every track in DB</h2>
+{% endblock %}
+
+{% block content %}
+
+{% if allTracksData %}
+<div class="track-list">
+
+    {% for track in allTracksData %}
+    <div class="track">
+        <h3>{{ track.title }}</h3>
+        <p>Artists: {{ track.artists }}</p>
+        <p>Genres: {{ track.genres }}</p>
+        <a href="{{ track.url }}">Listen on Spotify</a>
+    </div>
+    {% endfor %}
+
+</div>
+{% else %}
+<p>No track in DB</p>
+{% endif %}
+
+{% endblock %}

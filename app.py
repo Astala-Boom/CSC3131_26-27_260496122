@@ -2,7 +2,7 @@ from flask import Flask, render_template, request
 from dotenv import load_dotenv
 from spotipy.oauth2 import SpotifyClientCredentials
 from pythonjsonlogger import jsonlogger
-from database_manager import add_user
+from database_manager import add_user, add_track, db_connection
 import spotipy
 import sqlite3
 import logging
@@ -18,9 +18,10 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY")
 #Loading .env data
 CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")
 CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
-REDIRECT_URI = os.getenv("REDIRECT_URL")
+REDIRECT_URI = os.getenv("REDIRECT_URI")
 SCOPE = "playlist-read-private"
 
+#Spotipy management
 auth_manager = SpotifyClientCredentials(
     client_id=CLIENT_ID,
     client_secret=CLIENT_SECRET
@@ -29,43 +30,39 @@ sp = spotipy.Spotify(auth_manager=auth_manager)
 
 
 #Logging to json managmenent
-for handler in app.logger.handlers[:]:
-    app.logger.removeHandler(handler)
-logHandler = logging.StreamHandler()
-formatter = jsonlogger.JsonFormatter('%(asctime)s %(name)s %(levelname)s %(message)s')
-logHandler.setFormatter(formatter)
-
-app.logger.addHandler(logHandler)
-app.logger.setLevel(logging.INFO)
-
-
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_DIR = os.path.join(BASE_DIR, "instance")
-
-def db_connection(dataBaseFileName: str):
-    try:    
-        db_path = os.path.join(DB_DIR, f"{dataBaseFileName}.sqlite")
-        conn = sqlite3.connect(db_path)
-        conn.execute("PRAGMA foreign_key = ON")
-    except sqlite3.Error as e:
-        print(e)
-    return conn
-
+#for handler in app.logger.handlers[:]:
+#    app.logger.removeHandler(handler)
+#logHandler = logging.StreamHandler()
+#formatter = jsonlogger.JsonFormatter('%(asctime)s %(name)s %(levelname)s %(message)s')
+#logHandler.setFormatter(formatter)
+#
+#app.logger.addHandler(logHandler)
+#app.logger.setLevel(logging.INFO)
 
 @app.route('/')
+@app.route('/home')
 def index():
-    app.logger.info("Loading home page", extra={"user_ip": request.remote_addr})             ###if connected, show user id. Currently always show the IP adress
+    #app.logger.info("Loading home page", extra={"user_ip": request.remote_addr})             ###if connected, show user id. Currently always show the IP adress
     return render_template('index.html')
 
-@app.route('/track_id=<int:track_id>')
-def track(track_id):
-    conn = db_connection("Track")
-    cursor = conn.execute(f"SELECT * FROM track WHERE id={track_id}")
-    values = cursor.fetchall()
-    track_data = []
-    if(values):
-        track_data = dict(title=values[1], artists=values[2], genre=values[3], spotify_url=values[4])
-    return render_template('track.html', track_data=track_data)
+@app.route('/track')
+def allTracks():
+    try:
+        conn = db_connection()
+        values = conn.execute("SELECT title, artists, genres, url FROM track;").fetchall()
+        return render_template('allTracks.html', allTracksData=values)
+    except Exception as e:
+        print(f"Error while loading the tracks: {e}")
+    finally:
+        conn.close()
+
+
+@app.route('/track/<int:track_id>')
+def trackSearch(track_id):
+    conn = db_connection()
+    values = conn.execute("SELECT * FROM track WHERE id= ? ;", (track_id,)).fetchone()
+    conn.close()
+    return render_template('trackSearch.html', track_data=values)
 
 
 @app.route('/playlist', methods=['POST'])
