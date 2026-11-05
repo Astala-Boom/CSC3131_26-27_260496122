@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
 {% block title %}
-{% if playlist_data %}
-{{title}} - {{artist[0]}}
-{%else%}
+{% if track_data %}
+{{ track_data.title }} - {{ track_data.artists }}
+{% else %}
 No data
-{%endif%}
+{% endif %}
 {% endblock %}
 
 {% block header %}
@@ -13,14 +13,33 @@ No data
 {% endblock %}
 
 {% block content %}
-{% if playlist_data %}
-<div class="track">
-    <h1>Title: {{title}}</h1>
-    <p>Artists: {{artist}}</p>
-    <p>Genre: {{genre}}</p>
-    <p href="{{url}}">Link to the Spotify track</p>
+{% if track_data %}
+<div class="track-container">
+
+    {% if track_data.image_url %}
+    <div class="track-image">
+        <img src="{{ track_data.image_url }}" alt="Cover of {{ track_data.title }}">
+    </div>
+    {% else %}
+    <!-- Image par défaut si aucune image n'est trouvée -->
+    <div class="track-image placeholder-image">
+        <span>🎵</span>
+    </div>
+    {% endif %}
+
+    <div class="track-details">
+        <h1>Title: {{ track_data.title }}</h1>
+        <p><strong>Artists:</strong> {{ track_data.artists }}</p>
+        <p><strong>Genre:</strong> {{ track_data.genres }}</p>
+        <a class="btn-spotify" href="{{ track_data.url }}" target="_blank">Link to the Spotify track</a>
+    </div>
+
 </div>
-{%else%}
-<p class="error">The selected track does not exists</p>
+{% else %}
+<p class="error">The selected track does not exist</p>
 {% endif %}
+
+<div class="navigation">
+    <a href="{{ url_for('allTracks') }}" class="btn">← Back to all tracks</a>
+</div>
 {% endblock %}

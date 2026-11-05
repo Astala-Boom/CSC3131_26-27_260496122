@@ -14,17 +14,40 @@ All Tracks
 <div class="track-list">
 
     {% for track in allTracksData %}
-    <div class="track">
-        <h3>{{ track.title }}</h3>
-        <p>Artists: {{ track.artists }}</p>
-        <p>Genres: {{ track.genres }}</p>
-        <a href="{{ track.url }}">Listen on Spotify</a>
+    <div class="track-container">
+        {% if track.image_url %}
+        <div class="track-image-thumb">
+            <img src="{{ track.image_url }}" alt="Cover of {{ track.title }}">
+        </div>
+        {% else %}
+        <div class="track-image-thumb placeholder-thumb">
+            <span>🎵</span>
+        </div>
+        {% endif %}
+        <div class="track-details">
+            <h3>{{ track.title }}</h3>
+            <p><strong>Artists:</strong> {{ track.artists }}</p>
+            <p><strong>Genres:</strong> {{ track.genres }}</p>
+
+            <div class="track-actions">
+                <a href="{{ url_for('trackSearch', track_id=track.id) }}" class="btn-view">
+                    See Details
+                </a>
+                <a href="{{ track.url }}" target="_blank" class="link-spotify">
+                    Listen on Spotify
+                </a>
+            </div>
+        </div>
+
     </div>
     {% endfor %}
 
 </div>
 {% else %}
-<p>No track in DB</p>
+<p class="error">No track in DB</p>
 {% endif %}
 
+<div class="navigation">
+    <a href="/" class="btn">← Back to Home</a>
+</div>
 {% endblock %}

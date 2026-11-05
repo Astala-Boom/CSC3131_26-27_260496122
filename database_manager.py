@@ -103,13 +103,14 @@ def add_track(
     title: str,
     artists: str,
     url: str,
-    genres: str | None = None):
+    genres: str | None = None,
+    image_url: str | None = None):
     try:
         conn = db_connection()
         conn.execute("""
-        INSERT INTO track (title, artists, genres, url)
-        VALUES (?, ?, ?, ?);""",
-        (title, artists, genres, url))
+        INSERT INTO track (title, artists, genres, url, image_url)
+        VALUES (?, ?, ?, ?, ?);""",
+        (title, artists, genres, url, image_url))
         conn.commit()
     except Exception as e:
         print(f"Could not add track: {e}")

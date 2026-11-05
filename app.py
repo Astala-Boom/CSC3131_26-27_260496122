@@ -49,7 +49,7 @@ def index():
 def allTracks():
     try:
         conn = db_connection()
-        values = conn.execute("SELECT title, artists, genres, url FROM track;").fetchall()
+        values = conn.execute("SELECT * FROM track;").fetchall()
         return render_template('allTracks.html', allTracksData=values)
     except Exception as e:
         print(f"Error while loading the tracks: {e}")

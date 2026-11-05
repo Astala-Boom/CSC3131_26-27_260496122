@@ -1,3 +1,4 @@
+/* --- 1. RESET & GLOBALS --- */
 * {
     margin: 0;
     padding: 0;
@@ -9,15 +10,13 @@ body {
     background-color: #333;
     color: whitesmoke;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    font-size: 2rem;
-    max-width: 600px;
+    font-family: sans-serif;
+    font-size: 1rem;
+    max-width: 800px;
     margin: 50px auto;
 }
 
+/* --- 2. FORMULAIRES & UTILITAIRES --- */
 .input_playlist {
     width: 80%;
     padding: 10px;
@@ -34,6 +33,18 @@ body {
     padding-top: 20px;
 }
 
+.navigation {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.btn {
+    color: lightblue;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+/* --- 3. STRUCTURES COMMUNES (FLEXBOX) --- */
 .track-list {
     display: flex;
     flex-direction: column;
@@ -41,21 +52,142 @@ body {
     gap: 15px;
 }
 
-.track {
-    width: 100%;
-    padding: 20px;
-    border: 1px solid #888;
+/* Container de base utilisé pour une track seule (Détails) ET dans la liste */
+.track-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 20px 0;
+    padding: 25px;
+    background-color: #222;
     border-radius: 8px;
+    width: 100%;
+}
+
+.track-details {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    font-size: 1rem;
+    justify-content: flex-start;
 }
 
-.track h3 {
+.track-details h1 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.track-details h3 {
     font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: #fff;
 }
 
-.track a {
-    color: lightblue;
+.track-details p {
+    margin: 6px 0;
+    font-size: 1.1rem;
+    color: #ccc;
+}
+
+/* --- 4. GESTION DES IMAGES (C'est ici que ça bloquait) --- */
+
+/* PAGE DÉTAILS : Grande image (200px) */
+.track-image img {
+    width: 200px;
+    height: 200px;
+    min-width: 200px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* PAGE LISTE : Petite image (100px) */
+.track-image-thumb img {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* PLACEHOLDERS EN CAS D'IMAGE MANQUANTE */
+.placeholder-image,
+.placeholder-thumb {
+    background: #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+.placeholder-image {
+    width: 200px;
+    height: 200px;
+    min-width: 200px;
+    font-size: 3rem;
+}
+
+.placeholder-thumb {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    font-size: 1.8rem;
+}
+
+/* --- 5. BOUTONS ET ACTIONS --- */
+
+/* Bouton vert de la page détails */
+.btn-spotify {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #1DB954;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.btn-spotify:hover {
+    background-color: #1ed760;
+}
+
+/* Barre d'actions sous chaque élément de la liste globale */
+.track-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn-view {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #444;
+    color: white;
+    text-decoration: none;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-view:hover {
+    background-color: #555;
+}
+
+.link-spotify {
+    color: #1DB954;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.link-spotify:hover {
+    text-decoration: underline;
 }
