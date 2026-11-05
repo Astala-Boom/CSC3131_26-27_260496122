@@ -6,14 +6,16 @@
 }
 
 body {
-    padding: 20px;
-    background-color: #333;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
     color: whitesmoke;
-    min-height: 100vh;
+    background-color: #333;
     font-family: sans-serif;
-    font-size: 1rem;
-    max-width: 800px;
-    margin: 50px auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 /* --- 2. FORMULAIRES & UTILITAIRES --- */
@@ -136,9 +138,6 @@ body {
     font-size: 1.8rem;
 }
 
-/* --- 5. BOUTONS ET ACTIONS --- */
-
-/* Bouton vert de la page détails */
 .btn-spotify {
     display: inline-block;
     align-self: flex-start;
@@ -157,7 +156,6 @@ body {
     background-color: #1ed760;
 }
 
-/* Barre d'actions sous chaque élément de la liste globale */
 .track-actions {
     display: flex;
     align-items: center;
@@ -190,4 +188,148 @@ body {
 
 .link-spotify:hover {
     text-decoration: underline;
+}
+
+.playlist-form {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.input_playlist {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #555;
+    background-color: #222;
+    color: white;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.input_playlist:focus {
+    outline: none;
+    border-color: #1DB954;
+}
+
+.btn-search {
+    padding: 12px 24px;
+    background-color: #1DB954;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.btn-search:hover {
+    background-color: #1ed760;
+}
+
+.playlist-box {
+    margin-top: 30px;
+    align-items: center;
+}
+
+.main-content {
+    flex-grow: 1;
+    /* Pousse automatiquement le footer vers le bas */
+    width: 100%;
+    max-width: 800px;
+    /* On remet la largeur maximale confortable ici */
+    margin: 40px auto;
+    /* Centre le contenu des pages au milieu */
+    padding: 0 20px;
+}
+
+/* La barre du haut noir profond */
+.top-navbar {
+    background-color: #111;
+    /* Noir profond */
+    height: 60px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #222;
+}
+
+.navbar-left strong {
+    color: #ffffff;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+}
+
+/* Formulaire de recherche affiné pour la barre du haut */
+.navbar-center {
+    flex-grow: 1;
+    max-width: 400px;
+    /* Empêche la barre de recherche d'être trop large */
+    margin: 0 20px;
+}
+
+.nav-search-form {
+    display: flex;
+    gap: 8px;
+}
+
+.input_playlist_nav {
+    width: 100%;
+    padding: 6px 12px;
+    /* Plus fin qu'auparavant */
+    border: 1px solid #444;
+    background-color: #222;
+    color: white;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.input_playlist_nav:focus {
+    outline: none;
+    border-color: #1DB954;
+}
+
+.btn-search-nav {
+    padding: 6px 14px;
+    background-color: #1DB954;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-search-nav:hover {
+    background-color: #1ed760;
+}
+
+/* Bouton Log In Blanc à droite */
+.btn-login {
+    background-color: #ffffff;
+    color: #111111;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+    background-color: #e0e0e0;
+}
+
+/* La barre du bas noir profond */
+.bottom-footer {
+    background-color: #111;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    border-top: 1px solid #222;
+    font-size: 0.85rem;
+    color: #666;
 }

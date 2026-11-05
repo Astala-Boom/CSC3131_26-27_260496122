@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 
 {% block title %}
-Playlist Spotify
+Romeo Project
 {% endblock %}
 
 {% block header %}
-<h2>Playlist reader</h2>
+<h1>Playlist reader</h1>
 {% endblock %}
 
 {% block content %}
-<form action="{{ url_for('get_playlist') }}" method="POST">
+<form action="{{ url_for('get_playlist') }}" method="POST" class="playlist-form">
     <input class="input_playlist" type="text" name="playlist_url" placeholder="Paste the link of your playlist here">
-    <button type="submit" style="padding: 10px 20px;">Search</button>
+    <button type="submit" class="btn-search">Search</button>
 </form>
 
 {% if error %}
@@ -19,11 +19,19 @@ Playlist Spotify
 {% endif %}
 
 {% if playlist_data %}
-<div class="playlist">
-    <h3>🎵 {{ playlist_data.name }}</h3>
-    <p><strong>Owner :</strong> {{ playlist_data.owner }}</p>
-    <p><strong>Tracks quantity :</strong> {{ playlist_data.total_tracks }}</p>
-    <p><strong>Description :</strong> {{ playlist_data.description or "No description" }}</p>
+<div class="track-container playlist-box">
+
+    <div class="placeholder-thumb" style="font-size: 2.5rem;">
+        <span>📂</span>
+    </div>
+
+    <div class="track-details">
+        <h3>{{ playlist_data.name }}</h3>
+        <p><strong>Owner:</strong> {{ playlist_data.owner }}</p>
+        <p><strong>Tracks quantity:</strong> {{ playlist_data.total_tracks }}</p>
+        <p><strong>Description:</strong> {{ playlist_data.description or "No description" }}</p>
+    </div>
+
 </div>
 {% endif %}
 {% endblock %}

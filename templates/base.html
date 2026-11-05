@@ -11,18 +11,32 @@
 </head>
 
 <body>
-    <header>
-        {% block header %}
-        <h1>My Application</h1>
-        {% endblock %}
+    <header class="top-navbar">
+        <div class="navbar-left">
+            <strong>Romeo project</strong>
+        </div>
+
+        <div class="navbar-center">
+            <form action="{{ url_for('get_playlist') }}" method="POST" class="nav-search-form">
+                <input class="input_playlist_nav" type="text" name="playlist_url" placeholder="Paste playlist link...">
+                <button type="submit" class="btn-search-nav">Search</button>
+            </form>
+        </div>
+
+        <div class="navbar-right">
+            <a href="#" class="btn-login">Log In</a>
+        </div>
     </header>
-    <main>
+
+    <main class="main-content">
         {% block content %}{% endblock %}
     </main>
-    <footer>
-        {% block footer %}{% endblock %}
+
+    <footer class="bottom-footer">
+        {% block footer %}
+        <p>&copy; 2026 Romeo Project - All rights reserved</p>
+        {% endblock %}
     </footer>
-    {% block scripts %}{% endblock %}
 </body>
 
 </html>
