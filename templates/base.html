@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}My Application{% endblock %}</title>
+    <title>{% block title %}My Application{% endblock %} - Romeo Project</title>
     <link href="{{ url_for('static', filename='styles/style.css') }}" rel="stylesheet">
 
     {% block styles %}{% endblock %}
@@ -13,7 +13,9 @@
 <body>
     <header class="top-navbar">
         <div class="navbar-left">
-            <strong>Romeo project</strong>
+            <a href="{{ url_for('home') }}">
+                <strong>Romeo project</strong>
+            </a>
         </div>
 
         <div class="navbar-center">
@@ -24,7 +26,11 @@
         </div>
 
         <div class="navbar-right">
-            <a href="#" class="btn-login">Log In</a>
+            {% if session.get("user_id") %}
+            <a href="{{ url_for('account') }}" class="btn-login">My account</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="btn-login">Log in</a>
+            {% endif %}
         </div>
     </header>
 

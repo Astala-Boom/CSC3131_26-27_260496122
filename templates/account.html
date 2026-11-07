@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}
+Account
+{% endblock %}
+
+{% block header %}
+<h1>Your account</h1>
+{% endblock %}
+
+{% block content %}
+<div class="account">
+    <p>Account ID : {{ user.id }}</p>
+    <p>User name : {{ user.userName }}</p>
+    <p>First Name : {{ user.firstName }}</p>
+    <p>Last Name : {{ user.lastName }}</p>
+    <p>Email : {{ user.email }}</p>
+    <p>Role : {{ user.role }}</p>
+</div>
+<a class="btn-logout" href="{{ url_for('logout') }}">Log Out</a>
+{% endblock %}

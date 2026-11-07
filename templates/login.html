@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block header %}
+<h1>Log In</h1>
+{% endblock %}
+
+{% block content %}
+<div class="login">
+    <form class="login-form" alt="login form" action="{{ url_for('login') }}" method="POST">
+        <input class="login-form-content" type="email" name="email" placeholder="Email" alt="email" required>
+        <input class="login-form-content" type="password" name="password" placeholder="Password" alt="password"
+            required>
+        <button type="submit" class="btn-search">Log In</button>
+    </form>
+    {% if error %}
+    <p class="error">Invalid credentials</p>
+    {% endif %}
+</div>
+{% endblock %}

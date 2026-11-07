@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
 from dotenv import load_dotenv
 from spotipy.oauth2 import SpotifyClientCredentials
 from pythonjsonlogger import jsonlogger
@@ -41,9 +41,62 @@ sp = spotipy.Spotify(auth_manager=auth_manager)
 
 @app.route('/')
 @app.route('/home')
-def index():
+def home():
     #app.logger.info("Loading home page", extra={"user_ip": request.remote_addr})             ###if connected, show user id. Currently always show the IP adress
-    return render_template('index.html')
+    return render_template('home.html')
+
+from flask import request, redirect, url_for, render_template
+from werkzeug.security import check_password_hash
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form["email"]
+        password = request.form["password"]
+
+        conn = db_connection()
+        try:
+            user = conn.execute(
+                "SELECT * FROM user WHERE email = ?",
+                (email,)
+            ).fetchone()
+        except Exception as e:
+            print(f"Could not log in: {e}")
+        finally:
+            conn.close()
+
+        if user and check_password_hash(user["hashedPwd"], password):
+            session["user_id"] = user["id"]
+            return redirect(url_for("account"))
+
+        return render_template("login.html", error="Invalid credentials")
+
+    return render_template("login.html")
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("home"))
+
+@app.route("/account")
+def account():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    conn = db_connection()
+    try:
+        user = conn.execute(
+            "SELECT * FROM user WHERE id = ?",
+            (session["user_id"],)
+        ).fetchone()
+    finally:
+        conn.close()
+
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    return render_template("account.html", user=user)
 
 @app.route('/track')
 def allTracks():
@@ -71,7 +124,7 @@ def get_playlist():
     match = re.search(r"playlist/([a-zA-Z0-9]+)", url)
 
     if not match:
-        return render_template("index.html", error="Spotify link not valid")
+        return render_template("home.html", error="Spotify link not valid")
 
     playlist_id = match.group(1)
 
@@ -87,9 +140,9 @@ def get_playlist():
             "total_tracks": total_tracks,
             "description": results.get('description', 'No description')
         }
-        return render_template("index.html", playlist_data=playlist_data)
+        return render_template("home.html", playlist_data=playlist_data)
     except Exception as e:
-        return render_template("index.html", error=f"Cannot load the playlist. Error: {str(e)}")
+        return render_template("home.html", error=f"Cannot load the playlist. Error: {str(e)}")
 
 
 

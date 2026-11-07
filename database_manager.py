@@ -1,6 +1,6 @@
 import sqlite3
 import os
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from typing import Literal
 
 
@@ -28,7 +28,7 @@ def create_db():
         email VARCHAR(255) NOT NULL UNIQUE,
         hashedPwd VARCHAR(255) NOT NULL,
         role VARCHAR(255) NOT NULL DEFAULT 'client',
-        CHECK (role IN ('client', 'amdin')));""",
+        CHECK (role IN ('client', 'admin')));""",
         """
         CREATE TABLE IF NOT EXISTS localPlaylist (
         id INTEGER PRIMARY KEY,
@@ -119,7 +119,7 @@ def add_track(
 
 #Testing the BD
 #create_db()
-#add_user(username="Owner_260496122", first_name="Basile", last_name="Guémené", email="B.Guemene2@newcastle.ac.uk", password=generate_password_hash("azerty123"))
+#add_user(username="Owner_260496122", first_name="Basile", last_name="Guémené", email="B.Guemene2@newcastle.ac.uk", password="azerty123", role='admin')
 #add_track(title="Move as One (Official Thunderdome 2025 Anthem)", artists="Nosferatu;The Playah", genres="Hardcore;Hardstyle", url="https://open.spotify.com/track/3uljsRfJgrU0WnAbKXOQdZ?si=1bff751f158c449e")
 #add_track(title="Loverdose", artists="Wanbs", url="https://open.spotify.com/track/6gb9RppaNsLof48ZTSYxhv?si=68c68cf416d6477e")
 #add_track(title="I Could Be The One (Avicii Vs. Nicky Romero - Radio Edit)", artists="Avicii;Nicky Romero", genres="progressive-house;electro-house;dance-pop",url="https://open.spotify.com/track/1sh6lL6cmlcwhqZKGiKBua?si=25d3453b37e64e59")
