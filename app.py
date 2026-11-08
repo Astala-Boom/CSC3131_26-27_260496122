@@ -78,6 +78,49 @@ def logout():
     session.clear()
     return redirect(url_for("home"))
 
+@app.route("/register", methods=["POST", "GET"])
+def register():
+    if request.method == "POST":
+        userName = request.form.get("userName", "").strip()
+        firstName = request.form.get("firstName", "").strip()
+        lastName = request.form.get("lastName", "").strip()
+        email = request.form.get("email", "").strip()
+        password = request.form.get("password", "")
+
+        # Vérification des champs
+        if not userName or not email or not password:
+            return render_template(
+                "register.html",
+                error="Please fill in all required fields"
+            )
+
+        if "@" not in email:
+            return render_template(
+                "register.html",
+                error="Invalid email address"
+            )
+
+        if len(password) < 8:
+            return render_template(
+                "register.html",
+                error="Password must contain at least 8 characters"
+            )
+
+        success, error = add_user(
+            username=userName,
+            email=email,
+            first_name=firstName,
+            last_name=lastName,
+            password=password
+        )
+
+        if success:
+            return redirect(url_for("login"))
+
+        return render_template("register.html", error=error)
+
+    return render_template("register.html")
+
 @app.route("/account")
 def account():
     if "user_id" not in session:

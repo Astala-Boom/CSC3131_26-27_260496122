@@ -5,17 +5,28 @@ Account
 {% endblock %}
 
 {% block header %}
-<h1>Your account</h1>
+<h2>Your account</h2>
 {% endblock %}
 
 {% block content %}
-<div class="account">
-    <p>Account ID : {{ user.id }}</p>
-    <p>User name : {{ user.userName }}</p>
-    <p>First Name : {{ user.firstName }}</p>
-    <p>Last Name : {{ user.lastName }}</p>
-    <p>Email : {{ user.email }}</p>
-    <p>Role : {{ user.role }}</p>
+<div class="track-container account-box">
+
+    <div class="placeholder-thumb" style="font-size: 2.5rem;">
+        <span>👤</span>
+    </div>
+
+    <div class="track-details">
+        <h3>{{ user.userName }}</h3>
+        <p><strong>Account ID:</strong> {{ user.id }}</p>
+        <p><strong>First Name:</strong> {{ user.firstName }}</p>
+        <p><strong>Last Name:</strong> {{ user.lastName }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Role:</strong> {{ user.role }}</p>
+    </div>
+
 </div>
-<a class="btn-logout" href="{{ url_for('logout') }}">Log Out</a>
+
+<div class="navigation">
+    <a class="btn-logout" href="{{ url_for('logout') }}">Log Out</a>
+</div>
 {% endblock %}

@@ -77,26 +77,46 @@ def create_db():
 
 
 
+import sqlite3
+from werkzeug.security import generate_password_hash
+
 def add_user(
-    username: str,
-    email: str,
-    password: str,
-    first_name: str | None = None,
-    last_name: str | None = None,
-    role: Literal["client", "admin"] = "client"):
+    username,
+    email,
+    password,
+    first_name=None,
+    last_name=None,
+    role="client"
+):
     if role not in ("client", "admin"):
-        raise ValueError(f"Invalid role: {role}")
+        return False, "Invalid role"
+    conn = None
     try:
         conn = db_connection()
         conn.execute("""
-        INSERT INTO user (userName, firstName, lastName, email, hashedPwd, role)
-        VALUES (?, ?, ?, ?, ?, ?);""",
-        (username, first_name, last_name, email, generate_password_hash(password), role))
+            INSERT INTO user (userName, firstName, lastName, email, hashedPwd, role)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, (
+            username,
+            first_name,
+            last_name,
+            email,
+            generate_password_hash(password),
+            role
+        ))
         conn.commit()
-    except Exception as e:
-        print(f"Could not add user: {e}")
+        return True, None
+
+    except sqlite3.IntegrityError:
+        return False, "This email is already registered"
+
+    except sqlite3.Error as e:
+        print(f"Database error: {e}")
+        return False, "A database error occurred"
+
     finally:
-        conn.close()
+        if conn is not None:
+            conn.close()
 
 #Artists and Genres must be seperated by semicolumns:  <artist1>;<artist2>;<...>;<artistN>
 def add_track(

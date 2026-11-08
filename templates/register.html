@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}
+Register
+{% endblock %}
+
+{% block header %}
+<h2>Register</h2>
+{% endblock %}
+
+{% block content %}
+<div class="track-container login-box">
+    <form class="login-form" alt="login form" action="{{ url_for('register') }}" method="POST">
+        <input class="login-form-content" type="text" name="userName" placeholder="Username" alt="userName" required>
+        <input class="login-form-content" type="text" name="firstName" placeholder="First name" alt="firstName">
+        <input class="login-form-content" type="text" name="lastName" placeholder="Last name" alt="lastName">
+        <input class="login-form-content" type="email" name="email" placeholder="Email" alt="email" required>
+        <input class="login-form-content" type="password" name="password" placeholder="Password" alt="password"
+            required>
+        <button type="submit" class="btn-search">Register</button>
+    </form>
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+</div>
+
+<div class="navigation login-actions">
+    <a href="{{ url_for('login') }}" class="btn-register-link">Already on Romeo?</a>
+</div>
+{% endblock %}

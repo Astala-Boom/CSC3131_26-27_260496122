@@ -1,4 +1,3 @@
-/* --- 1. RESET & GLOBALS --- */
 * {
     margin: 0;
     padding: 0;
@@ -18,7 +17,6 @@ body {
     min-height: 100dvh;
 }
 
-/* --- 2. FORMULAIRES & UTILITAIRES --- */
 .input_playlist {
     width: 80%;
     padding: 10px;
@@ -46,7 +44,6 @@ body {
     font-size: 1.1rem;
 }
 
-/* --- 3. STRUCTURES COMMUNES (FLEXBOX) --- */
 .track-list {
     display: flex;
     flex-direction: column;
@@ -54,7 +51,6 @@ body {
     gap: 15px;
 }
 
-/* Container de base utilisé pour une track seule (Détails) ET dans la liste */
 .track-container {
     display: flex;
     flex-direction: row;
@@ -92,9 +88,6 @@ body {
     color: #ccc;
 }
 
-/* --- 4. GESTION DES IMAGES (C'est ici que ça bloquait) --- */
-
-/* PAGE DÉTAILS : Grande image (200px) */
 .track-image img {
     width: 200px;
     height: 200px;
@@ -104,7 +97,6 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* PAGE LISTE : Petite image (100px) */
 .track-image-thumb img {
     width: 100px;
     height: 100px;
@@ -114,7 +106,6 @@ body {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
-/* PLACEHOLDERS EN CAS D'IMAGE MANQUANTE */
 .placeholder-image,
 .placeholder-thumb {
     background: #444;
@@ -235,26 +226,21 @@ body {
 
 .main-content {
     flex-grow: 1;
-    /* Pousse automatiquement le footer vers le bas */
     width: 100%;
     max-width: 800px;
-    /* On remet la largeur maximale confortable ici */
     margin: 40px auto;
-    /* Centre le contenu des pages au milieu */
     padding: 0 20px;
 }
 
-/* La barre du haut noir profond */
 .top-navbar {
     background-color: #111;
-    /* Noir profond */
     height: 60px;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 30px;
-    border-bottom: 1px solid #222;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .navbar-left strong {
@@ -263,11 +249,9 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* Formulaire de recherche affiné pour la barre du haut */
 .navbar-center {
     flex-grow: 1;
     max-width: 400px;
-    /* Empêche la barre de recherche d'être trop large */
     margin: 0 20px;
 }
 
@@ -279,7 +263,6 @@ body {
 .input_playlist_nav {
     width: 100%;
     padding: 6px 12px;
-    /* Plus fin qu'auparavant */
     border: 1px solid #444;
     background-color: #222;
     color: white;
@@ -307,7 +290,6 @@ body {
     background-color: #1ed760;
 }
 
-/* Bouton Log In Blanc à droite */
 .btn-login {
     background-color: #ffffff;
     color: #111111;
@@ -323,24 +305,149 @@ body {
     background-color: #e0e0e0;
 }
 
-/* La barre du bas noir profond */
 .bottom-footer {
     background-color: #111;
     padding: 20px;
     text-align: center;
     width: 100%;
-    border-top: 1px solid #222;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
     font-size: 0.85rem;
     color: #666;
 }
 
 .btn-logout {
-    background-color: #ff0000;
-    color: #111111;
+    display: inline-block;
+    background-color: #e22e2e;
+    color: white;
     text-decoration: none;
-    padding: 8px 18px;
+    padding: 8px 22px;
     border-radius: 20px;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: bold;
     transition: background-color 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: #b81d1d;
+}
+
+.account-box {
+    align-items: center;
+}
+
+.login-box {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 30px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+}
+
+.login-form-content {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #555;
+    background-color: #333;
+    color: white;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.login-form-content:focus {
+    outline: none;
+    border-color: #1DB954;
+}
+
+.login-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn-register-link {
+    display: inline-block;
+    background-color: #111;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+    text-align: center;
+}
+
+.btn-register-link:hover {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+.btn-register-link {
+    display: inline-block;
+    background-color: #111;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+    text-align: center;
+}
+
+.btn-register-link:hover {
+    background-color: #ffffff;
+    color: #111111;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-spacer {
+    width: 96px;
+}
+
+.footer-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 96px;
+    justify-content: flex-end;
+}
+
+.github-link {
+    color: #666;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.2s ease;
+}
+
+.github-link:hover {
+    color: #ffffff;
+}
+
+.github-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.github-icon:hover {
+    opacity: 1;
 }

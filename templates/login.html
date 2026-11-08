@@ -5,11 +5,11 @@ Login
 {% endblock %}
 
 {% block header %}
-<h1>Log In</h1>
+<h2>Log In</h2>
 {% endblock %}
 
 {% block content %}
-<div class="login">
+<div class="track-container login-box">
     <form class="login-form" alt="login form" action="{{ url_for('login') }}" method="POST">
         <input class="login-form-content" type="email" name="email" placeholder="Email" alt="email" required>
         <input class="login-form-content" type="password" name="password" placeholder="Password" alt="password"
@@ -19,5 +19,9 @@ Login
     {% if error %}
     <p class="error">Invalid credentials</p>
     {% endif %}
+</div>
+
+<div class="navigation login-actions">
+    <a href="{{ url_for('register') }}" class="btn-register-link">New to Romeo?</a>
 </div>
 {% endblock %}

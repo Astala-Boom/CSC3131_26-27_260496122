@@ -40,7 +40,27 @@
 
     <footer class="bottom-footer">
         {% block footer %}
-        <p>&copy; 2026 Romeo Project - All rights reserved</p>
+        <div class="footer-container">
+            <div class="footer-spacer"></div>
+
+            <p>&copy; 2026 Romeo Project - All rights reserved</p>
+
+            <div class="footer-icons">
+                <a href="https://github.com/Astala-Boom/CSC3131_26-27_260496122" target="_blank" class="github-link"
+                    aria-label="GitHub Repository">
+                    <img src="{{ url_for('static', filename='images/github-logo.png') }}" alt="GitHub"
+                        class="github-icon">
+                </a>
+                <a href="https://spotify.com" target="_blank" class="github-link" aria-label="Spotify Link">
+                    <img src="{{ url_for('static', filename='images/spotify-logo.png') }}" alt="Spotify"
+                        class="github-icon">
+                </a>
+                <a href="https://discogs.com" target="_blank" class="github-link" aria-label="Discogs Link">
+                    <img src="{{ url_for('static', filename='images/discogs-logo.png') }}" alt="Discogs"
+                        class="github-icon">
+                </a>
+            </div>
+        </div>
         {% endblock %}
     </footer>
 </body>
