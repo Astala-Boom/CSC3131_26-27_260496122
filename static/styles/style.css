@@ -17,11 +17,6 @@ body {
     min-height: 100dvh;
 }
 
-.input_playlist {
-    width: 80%;
-    padding: 10px;
-}
-
 .error {
     color: red;
     margin-top: 20px;
@@ -188,7 +183,7 @@ body {
     margin-bottom: 10px;
 }
 
-.input_playlist {
+.input_track {
     flex-grow: 1;
     padding: 12px;
     border: 1px solid #555;
@@ -198,7 +193,7 @@ body {
     font-size: 1rem;
 }
 
-.input_playlist:focus {
+.input_track:focus {
     outline: none;
     border-color: #1DB954;
 }
@@ -260,7 +255,7 @@ body {
     gap: 8px;
 }
 
-.input_playlist_nav {
+.input_track_nav {
     width: 100%;
     padding: 6px 12px;
     border: 1px solid #444;
@@ -270,7 +265,7 @@ body {
     font-size: 0.9rem;
 }
 
-.input_playlist_nav:focus {
+.input_track_nav:focus {
     outline: none;
     border-color: #1DB954;
 }
@@ -450,4 +445,213 @@ body {
 
 .github-icon:hover {
     opacity: 1;
+}
+
+/* HOME PAGE */
+
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 60px auto;
+    width: 100%;
+    max-width: 650px;
+    gap: 20px;
+}
+
+.home-container h2 {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.home-description {
+    color: #bbb;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.home-container .playlist-form {
+    max-width: 600px;
+}
+
+
+/* PLAYLIST PAGE */
+
+.playlist-box {
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.playlist-box .track-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.playlist-box .track-details h2 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.playlist-tracks {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.playlist-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #555;
+}
+
+.playlist-heading h2 {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.playlist-heading span {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+
+/* TRACKS */
+
+.track-container {
+    align-items: center;
+}
+
+.track-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.track-details h3 {
+    overflow-wrap: anywhere;
+}
+
+.track-image-thumb {
+    flex-shrink: 0;
+}
+
+.empty-playlist {
+    color: #aaa;
+    padding: 20px 0;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+
+    .home-container {
+        margin: 35px auto;
+    }
+
+    .home-container h2 {
+        font-size: 1.4rem;
+    }
+
+    .playlist-form {
+        flex-direction: column;
+    }
+
+    .input_track {
+        width: 100%;
+    }
+
+    .track-container {
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .track-details h3 {
+        font-size: 1.1rem;
+    }
+
+    .track-details p {
+        font-size: 0.95rem;
+    }
+
+    .playlist-box {
+        align-items: flex-start;
+    }
+
+    .playlist-heading h2 {
+        font-size: 1.2rem;
+    }
+
+    .placeholder-image {
+        width: 100px;
+        height: 100px;
+        min-width: 100px;
+        font-size: 2rem;
+    }
+
+}
+
+.alert-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background-color: rgba(255, 193, 7, 0.15);
+    border: 1px solid #ffc107;
+    padding: 15px 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.alert-icon {
+    font-size: 1.2rem;
+    line-height: 1.4rem;
+}
+
+.alert-text {
+    font-size: 0.95rem;
+    color: #ffe082;
+    line-height: 1.4rem;
+    margin: 0;
+}
+
+.alert-text strong {
+    color: #fff;
+}
+
+.input_track {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #555;
+    background-color: #222;
+    color: white;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.input_track:focus {
+    outline: none;
+    border-color: #1DB954;
+}
+
+.alert-success {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background-color: rgba(29, 185, 84, 0.15);
+    border: 1px solid #1DB954;
+    padding: 15px 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.alert-success .alert-text {
+    color: #a7f3d0;
+}
+
+.alert-success .alert-text strong {
+    color: #fff;
 }

@@ -1,7 +1,7 @@
 import sqlite3
 import os
-from werkzeug.security import generate_password_hash, check_password_hash
 from typing import Literal
+from werkzeug.security import generate_password_hash
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -48,7 +48,8 @@ def create_db():
         title VARCHAR(255) NOT NULL,
         artists TEXT NOT NULL,
         genres VARCHAR(255),
-        url VARCHAR(255) NOT NULL);""",
+        url VARCHAR(255) NOT NULL,
+        image_url VARCHAR(255));""",
 
         """
         CREATE TABLE IF NOT EXISTS linkPlaylistTrack (
@@ -75,18 +76,13 @@ def create_db():
     conn.commit()
     conn.close()
 
-
-
-import sqlite3
-from werkzeug.security import generate_password_hash
-
 def add_user(
-    username,
-    email,
-    password,
-    first_name=None,
-    last_name=None,
-    role="client"
+    username: str,
+    email: str,
+    password: str,
+    first_name: str | None = None,
+    last_name: str | None = None,
+    role: Literal["client", "admin"] = "client"
 ):
     if role not in ("client", "admin"):
         return False, "Invalid role"

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if track %}
+{{ track.title }} - {{ track.artists }}
+{% else %}
+No data
+{% endif %}
+{% endblock %}
+
+{% block header %}
+<h2>
+    {% if track %}
+    {{ track.title }}
+    {% else %}
+    No data
+    {% endif %}
+</h2>
+{% endblock %}
+
+{% block content %}
+{% if track %}
+<div class="track-container">
+
+    {% if track.image_url %}
+    <div class="track-image">
+        <img src="{{ track.image_url }}" alt="Cover of {{ track.title }}">
+    </div>
+    {% else %}
+    <div class="track-image placeholder-image">
+        <span>🎵</span>
+    </div>
+    {% endif %}
+
+    <div class="track-details">
+        <h1>{{ track.title }}</h1>
+
+        <p><strong>Artists:</strong> {{ track.artists }}</p>
+        <p><strong>Album:</strong> {{ track.album }}</p>
+        <p><strong>Release date:</strong> {{ track.release_date }}</p>
+        <p><strong>ISRC:</strong> {{ track.isrc or "Unknown" }}</p>
+
+        <a class="btn-spotify" href="{{ track.url }}" target="_blank" rel="noopener noreferrer">
+            Listen on Spotify
+        </a>
+    </div>
+
+</div>
+{% else %}
+<p class="error">The selected track does not exist</p>
+{% endif %}
+{% endblock %}

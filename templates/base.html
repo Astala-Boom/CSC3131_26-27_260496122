@@ -19,8 +19,8 @@
         </div>
 
         <div class="navbar-center">
-            <form action="{{ url_for('get_playlist') }}" method="POST" class="nav-search-form">
-                <input class="input_playlist_nav" type="text" name="playlist_url" placeholder="Paste playlist link...">
+            <form action="{{ url_for('search_track') }}" method="POST" class="nav-search-form">
+                <input class="input_track_nav" type="text" name="track_url" placeholder="Paste track link...">
                 <button type="submit" class="btn-search-nav">Search</button>
             </form>
         </div>

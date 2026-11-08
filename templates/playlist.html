@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ playlist_data.name }}
+{% endblock %}
+
+{% block header %}
+<h1>Playlist</h1>
+{% endblock %}
+
+{% block content %}
+
+<!-- Playlist information -->
+<div class="track-container playlist-box">
+
+    <div class="placeholder-image">
+        📂
+    </div>
+
+    <div class="track-details">
+        <h2>{{ playlist_data.name }}</h2>
+        <p><strong>Type:</strong> {{ type }}</p>
+        <p><strong>Owner:</strong> {{ playlist_data.owner }}</p>
+        <p><strong>Tracks:</strong> {{ playlist_data.total_tracks }}</p>
+        <p>
+            <strong>Description:</strong>
+            {{ playlist_data.description or "No description" }}
+        </p>
+    </div>
+
+</div>
+
+<!-- Playlist tracks -->
+<div class="playlist-tracks">
+
+    <div class="playlist-heading">
+        <h2>Tracks</h2>
+        <span>{{ tracks|length }} tracks loaded</span>
+    </div>
+
+    {% if tracks %}
+
+    <div class="track-list">
+
+        {% for track in tracks %}
+
+        <div class="track-container">
+
+            <div class="track-image-thumb">
+                {% if track.image %}
+                <img src="{{ track.image }}" alt="Album cover">
+                {% else %}
+                <div class="placeholder-thumb">🎵</div>
+                {% endif %}
+            </div>
+
+            <div class="track-details">
+
+                <h3>{{ track.title }}</h3>
+
+                <p>
+                    <strong>Artists:</strong>
+                    {{ track.artists }}
+                </p>
+
+                <p>
+                    <strong>Album:</strong>
+                    {{ track.album }}
+                </p>
+
+                {% if track.url %}
+                <a href="{{ track.url }}" class="btn-spotify" target="_blank" rel="noopener noreferrer">
+                    Listen on Spotify
+                </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <p class="empty-playlist">
+        No tracks available in this playlist.
+    </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
