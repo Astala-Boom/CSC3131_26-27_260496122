@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for, request, session
+from flask import Flask, render_template, redirect, url_for, flash, request, session
 from dotenv import load_dotenv
 from spotipy.oauth2 import SpotifyClientCredentials
 #from pythonjsonlogger import jsonlogger
@@ -149,8 +149,9 @@ def search_track():
     )
 
     if not match:
-        return render_template("home.html", error="Invalid Spotify track link")
-
+        flash("Invalid Spotify track link", "error")
+        return redirect(request.referrer or url_for('home'))
+    
     track_id = match.group(1)
 
     return redirect(url_for('track', track_id=track_id))
@@ -181,10 +182,8 @@ def track(track_id):
         return render_template("track.html", track=track_data)
 
     except Exception as e:
-        return render_template(
-            "home.html",
-            error=f"Unable to retrieve track: {str(e)}"
-        )
+        flash(f"Unable to retrieve track: {str(e)}", "error")
+        return redirect(request.referrer or url_for('home'))
 
 
 @app.route('/playlist', methods=['POST'])

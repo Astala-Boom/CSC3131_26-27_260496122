@@ -63,6 +63,29 @@
         </div>
         {% endblock %}
     </footer>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <dialog id="flash-popup" class="flash-popup">
+
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+
+        <button type="button" class="btn" onclick="document.getElementById('flash-popup').close()">
+            Close
+        </button>
+
+    </dialog>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("flash-popup").showModal();
+        });
+    </script>
+    {% endif %}
+    {% endwith %}
 </body>
 
 </html>
