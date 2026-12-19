@@ -17,3 +17,24 @@ This app will connect a Spotify playlist or song to existing physical editions o
 - SQlite 
 - Spotify API
 - Discogs API
+
+## Run locally with Docker
+
+Docker builds an image from the `Dockerfile` and runs it as a container. Docker Compose
+starts the app, maps its port to your computer, passes in environment variables, and
+keeps the SQLite database in a persistent volume.
+
+1. Install and start Docker Desktop.
+2. Create a `.env` file in the project root if you do not already have one:
+
+   ```env
+   FLASK_SECRET_KEY=replace-with-a-private-random-value
+   SPOTIFY_CLIENT_ID=your-spotify-client-id
+   SPOTIFY_CLIENT_SECRET=your-spotify-client-secret
+   ```
+
+   Keep this file private; it is excluded from the Docker image and Git.
+3. From the project root, run `docker compose up --build`.
+4. Open [http://localhost:8000](http://localhost:8000).
+5. Press `Ctrl+C` to stop the app. Run `docker compose down` to remove its container;
+   the database volume remains. `docker compose down --volumes` also deletes that data.

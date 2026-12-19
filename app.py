@@ -142,7 +142,8 @@ def search_track():
     url = request.form.get("track_url", "")
 
     match = re.search(
-        r"(?:open\.spotify\.com/track/|spotify:track:)([a-zA-Z0-9]+)", url
+        r"(?:open\.spotify\.com/(?:intl-[a-z]{2}/)?track/|spotify:track:)([a-zA-Z0-9]+)",
+        url,
     )
 
     if not match:
