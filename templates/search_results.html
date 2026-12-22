@@ -24,7 +24,8 @@
                     <h3><a class="track-title-link" href="{{ url_for('track', track_id=track.id) }}">{{ track.title }}</a></h3>
                     <p><strong>Artists:</strong> {{ track.artists }}</p>
                     <p><strong>Album:</strong> {{ track.album }}</p>
-                    <a class="btn-view" href="{{ url_for('track', track_id=track.id) }}">View track and editions</a>
+                    <a class="btn-discogs" href="{{ track.discogs_search_url }}" target="_blank"
+                        rel="noopener noreferrer">Search on Discogs</a>
                 </div>
             </article>
             {% endfor %}

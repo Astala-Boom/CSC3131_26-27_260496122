@@ -329,6 +329,22 @@ body {
     background-color: #b81d1d;
 }
 
+.btn-disconnect {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    color: #f8fafc;
+    background: #39434f;
+    border: 1px solid #718096;
+    border-radius: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-disconnect:hover {
+    background: #4b5968;
+}
+
 .account-box {
     align-items: center;
 }

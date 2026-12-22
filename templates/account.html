@@ -16,6 +16,9 @@
                 <p><strong>Last name:</strong> {{ user.lastName or "Not provided" }}</p>
                 <p><strong>Email:</strong> {{ user.email }}</p>
                 <p><strong>Role:</strong> {{ user.role }}</p>
+                <div class="navigation">
+                    <a class="btn-logout" href="{{ url_for('logout') }}">Log Out</a>
+                </div>
             </div>
         </section>
 
@@ -24,6 +27,9 @@
                 <h2>Spotify</h2>
                 {% if spotify_connected %}
                 <p>Your Spotify account is connected.</p>
+                <form action="{{ url_for('spotify_disconnect') }}" method="POST" class="disconnect-form">
+                    <button type="submit" class="btn-disconnect">Disconnect Spotify from Romeo</button>
+                </form>
                 {% else %}
                 <p>Connect Spotify to access private and collaborative playlists.</p>
                 <a class="btn-spotify" href="{{ url_for('spotify_connect') }}">Connect Spotify</a>
@@ -123,8 +129,5 @@
         </section>
     </div>
 
-    <div class="navigation">
-        <a class="btn-logout" href="{{ url_for('logout') }}">Log Out</a>
-    </div>
 </section>
 {% endblock %}

@@ -54,7 +54,6 @@
     {% if tracks %}
 
     <div class="track-list">
-
         {% for track in tracks %}
 
         <div class="track-container">
@@ -92,21 +91,10 @@
                 {% endif %}
 
                 {% if track.id %}
-                <a href="{{ url_for('track', track_id=track.id) }}" class="btn-view">
-                    View track and editions
+                <a href="{{ track.discogs_search_url }}" class="btn-discogs"
+                    target="_blank" rel="noopener noreferrer">
+                    Search on Discogs
                 </a>
-                {% endif %}
-
-                {% if total_pages > 1 %}
-                <nav class="pagination" aria-label="Track pages">
-                    {% if page > 1 %}
-                    <a class="btn-view" href="{{ url_for('spotify_playlist', playlist_id=playlist_data.id, page=page - 1, q=query, sort=sort_by) }}">Previous</a>
-                    {% endif %}
-                    <span>Page {{ page }} of {{ total_pages }}</span>
-                    {% if page < total_pages %}
-                    <a class="btn-view" href="{{ url_for('spotify_playlist', playlist_id=playlist_data.id, page=page + 1, q=query, sort=sort_by) }}">Next</a>
-                    {% endif %}
-                </nav>
                 {% endif %}
 
             </div>
@@ -116,6 +104,18 @@
         {% endfor %}
 
     </div>
+
+    {% if total_pages > 1 %}
+    <nav class="pagination" aria-label="Track pages">
+        {% if page > 1 %}
+        <a class="btn-view" href="{{ url_for('spotify_playlist', playlist_id=playlist_data.id, page=page - 1, q=query, sort=sort_by) }}">Previous</a>
+        {% endif %}
+        <span>Page {{ page }} of {{ total_pages }}</span>
+        {% if page < total_pages %}
+        <a class="btn-view" href="{{ url_for('spotify_playlist', playlist_id=playlist_data.id, page=page + 1, q=query, sort=sort_by) }}">Next</a>
+        {% endif %}
+    </nav>
+    {% endif %}
 
     {% else %}
 

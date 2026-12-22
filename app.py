@@ -1,6 +1,7 @@
 from flask import Flask, render_template, redirect, url_for, flash, request, session
 from dotenv import load_dotenv
 from spotipy.oauth2 import SpotifyClientCredentials, SpotifyOAuth
+from spotipy.cache_handler import MemoryCacheHandler
 
 # from pythonjsonlogger import jsonlogger
 from database_manager import add_user, db_connection
@@ -42,7 +43,7 @@ def spotify_oauth():
         client_secret=CLIENT_SECRET,
         redirect_uri=REDIRECT_URI,
         scope=SCOPE,
-        cache_handler=None,
+        cache_handler=MemoryCacheHandler(),
         show_dialog=True,
     )
 
@@ -132,6 +133,13 @@ def discogs_releases(artist, title):
     return releases
 
 
+def discogs_web_search_url(artists, title):
+    query = " ".join(part for part in (artists, title) if part)
+    return "https://www.discogs.com/search/?" + urlencode(
+        {"q": query, "type": "release"}
+    )
+
+
 def spotify_resource_id(value, resource_type):
     match = re.search(
         rf"(?:open\.spotify\.com/(?:intl-[a-z]{{2}}/)?{resource_type}/|"
@@ -151,15 +159,18 @@ def spotify_playlist_track(playlist_item):
 
     album = track.get("album") or {}
     images = album.get("images") or []
+    artists = ", ".join(
+        artist.get("name", "Unknown") for artist in track.get("artists") or []
+    )
+    title = track.get("name", "Unknown")
     return {
         "id": track.get("id"),
-        "title": track.get("name", "Unknown"),
-        "artists": ", ".join(
-            artist.get("name", "Unknown") for artist in track.get("artists") or []
-        ),
+        "title": title,
+        "artists": artists,
         "album": album.get("name", "Unknown"),
         "url": (track.get("external_urls") or {}).get("spotify", ""),
         "image": images[0].get("url") if images else None,
+        "discogs_search_url": discogs_web_search_url(artists, title),
     }
 
 
@@ -377,6 +388,18 @@ def logout():
     return redirect(url_for("home"))
 
 
+@app.route("/spotify/disconnect", methods=["POST"])
+def spotify_disconnect():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    if session.pop("spotify_token", None):
+        flash("Spotify has been disconnected from your Romeo account.", "success")
+    else:
+        flash("No Spotify account is currently connected.", "info")
+    return redirect(url_for("account"))
+
+
 @app.route("/spotify/connect")
 def spotify_connect():
     if "user_id" not in session:
@@ -547,12 +570,8 @@ def track(track_id):
             "url": results["external_urls"]["spotify"],
             "isrc": results.get("external_ids", {}).get("isrc"),
         }
-        discogs_query = " ".join(
-            [track_data["artists"], track_data["title"]]
-        )
-        track_data["discogs_search_url"] = (
-            "https://www.discogs.com/search/?"
-            + urlencode({"q": discogs_query, "type": "release"})
+        track_data["discogs_search_url"] = discogs_web_search_url(
+            track_data["artists"], track_data["title"]
         )
         try:
             physical_editions = discogs_releases(
@@ -675,6 +694,12 @@ def search_catalog():
                 "album": item.get("album", {}).get("name", "Unknown"),
                 "image": images[0].get("url") if images else None,
                 "url": item.get("external_urls", {}).get("spotify", ""),
+                "discogs_search_url": discogs_web_search_url(
+                    ", ".join(
+                        artist.get("name", "Unknown") for artist in artists
+                    ),
+                    item.get("name", "Unknown"),
+                ),
             }
         )
 
