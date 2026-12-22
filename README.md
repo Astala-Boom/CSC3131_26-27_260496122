@@ -3,7 +3,7 @@
 **The goal:**
 This app will connect a Spotify playlist or song to existing physical editions of this track (CD, vinyl...)
 
-**You should be able to: (WIP for all)**
+**You should be able to:**
 - Create and register into your account
 - See details of each song in the playlist
 - Play a selected song
@@ -20,8 +20,7 @@ This app will connect a Spotify playlist or song to existing physical editions o
 
 ## Run locally with Docker
 
-Docker builds an image from the `Dockerfile` and runs it as a container. Docker Compose
-starts the app, maps its port to your computer, passes in environment variables, and
+Docker builds an image from the `Dockerfile` and runs it as a container. Docker Compose starts the app, maps its port to your computer, passes in environment variables, and
 keeps the SQLite database in a persistent volume.
 
 1. Install and start Docker Desktop.
@@ -31,7 +30,14 @@ keeps the SQLite database in a persistent volume.
    FLASK_SECRET_KEY=replace-with-a-private-random-value
    SPOTIFY_CLIENT_ID=your-spotify-client-id
    SPOTIFY_CLIENT_SECRET=your-spotify-client-secret
+   REDIRECT_URI=http://localhost:8000/callback
+   DISCOGS_CONSUMER_KEY=discogs consumer_key
+   DISCOGS_CONSUMER_SECRET= discogs consumer_secret
    ```
+
+   For Spotify OAuth, add `http://localhost:8000/callback` as a redirect URI in the
+   Spotify Developer Dashboard. Discogs authentication is optional for basic public
+   searches, but a personal access token is recommended to raise the API rate limit.
 
    Keep this file private; it is excluded from the Docker image and Git.
 3. From the project root, run `docker compose up --build`.

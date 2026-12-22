@@ -13,14 +13,14 @@ Home
 <div class="home-container">
     <h2>Discover your music collection</h2>
     <p class="home-description">
-        Paste a Spotify track link and discover its physical releases.
+        Search for a track or playlist by name, or paste a Spotify link.
     </p>
 
     <div class="alert-warning">
         <span class="alert-icon">⚠️</span>
         <p class="alert-text">
             <strong>Important:</strong> Due to Spotify restrictions, you must link your Spotify account to view tracks
-            from your own playlists or those you collaborate on
+            from your own playlists or those you collaborate on. When not connected, you can only search for tracks.
         </p>
     </div>
 
@@ -32,13 +32,11 @@ Home
         </p>
     </div>
 
-    <form action="{{ url_for('search_track') }}" method="POST" class="playlist-form">
-
-        <input class="input_track" type="url" name="track_url" placeholder="Paste your Spotify track link here"
-            required>
-
+    <form action="{{ url_for('search_catalog') }}" method="POST" class="playlist-form">
+        <input class="input_track" type="search" name="query"
+            placeholder="Track or playlist name, or Spotify link" aria-label="Track or playlist search" required>
         <button type="submit" class="btn-search">
-            Search
+            Search Spotify
         </button>
     </form>
 

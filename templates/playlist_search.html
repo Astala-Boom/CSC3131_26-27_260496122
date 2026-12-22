@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Playlist search{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <h2>Search Spotify playlists</h2>
+    <form action="{{ url_for('search_playlists') }}" method="POST" class="playlist-form">
+        <input class="input_track" type="text" name="query" value="{{ query }}" placeholder="Playlist name"
+            required>
+        <button type="submit" class="btn-search">Search</button>
+    </form>
+</div>
+
+{% if playlists %}
+<div class="track-list">
+    {% for playlist in playlists %}
+    <div class="track-container">
+        {% if playlist.image %}
+        <div class="track-image-thumb">
+            <img src="{{ playlist.image }}" alt="{{ playlist.name }}">
+        </div>
+        {% endif %}
+        <div class="track-details">
+            <h3>{{ playlist.name }}</h3>
+            <p><strong>Owner:</strong> {{ playlist.owner }}</p>
+            <form action="{{ url_for('get_foreign_playlist') }}" method="POST">
+                <input type="hidden" name="playlist_url" value="{{ playlist.url }}">
+                <button type="submit" class="btn-view">View tracks</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% elif query %}
+<p class="empty-playlist">No playlists found.</p>
+{% endif %}
+{% endblock %}

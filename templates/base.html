@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}My Application{% endblock %} - Romeo Project</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/romeo-icon.svg') }}">
     <link href="{{ url_for('static', filename='styles/style.css') }}" rel="stylesheet">
 
     {% block styles %}{% endblock %}
@@ -19,8 +20,9 @@
         </div>
 
         <div class="navbar-center">
-            <form action="{{ url_for('search_track') }}" method="POST" class="nav-search-form">
-                <input class="input_track_nav" type="text" name="track_url" placeholder="Paste track link...">
+            <form action="{{ url_for('search_catalog') }}" method="POST" class="nav-search-form">
+                <input class="input_track_nav" type="search" name="query"
+                    placeholder="Search tracks or playlists..." aria-label="Search tracks or playlists" required>
                 <button type="submit" class="btn-search-nav">Search</button>
             </form>
         </div>
@@ -65,7 +67,7 @@
     </footer>
     {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
-    <dialog id="flash-popup" class="flash-popup">
+    <dialog id="flash-popup" class="flash-popup flash-popup-{{ messages[0][0] }}">
 
         {% for category, message in messages %}
         <div class="flash-message {{ category }}">
@@ -73,7 +75,7 @@
         </div>
         {% endfor %}
 
-        <button type="button" class="btn" onclick="document.getElementById('flash-popup').close()">
+        <button type="button" class="btn-alert-close" onclick="document.getElementById('flash-popup').close()">
             Close
         </button>
 

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ playlist.title }}{% endblock %}
+
+{% block content %}
+<div class="track-container playlist-box">
+    <div class="placeholder-image">📂</div>
+    <div class="track-details">
+        <h2>{{ playlist.title }}</h2>
+        <p><strong>Type:</strong> Local playlist</p>
+        <p><strong>Tracks:</strong> {{ track_count }}</p>
+    </div>
+</div>
+
+<div class="playlist-tracks">
+    <div class="playlist-heading">
+        <h2>Tracks</h2>
+        <span>{{ tracks|length }} shown / {{ track_count }} matches</span>
+    </div>
+
+    <form action="{{ url_for('view_local_playlist', playlist_id=playlist.id) }}" method="GET"
+        class="playlist-tools">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search tracks or artists"
+            aria-label="Search tracks or artists">
+        <select name="sort" aria-label="Sort tracks">
+            <option value="position" {% if sort_by == "position" %}selected{% endif %}>Playlist order</option>
+            <option value="title" {% if sort_by == "title" %}selected{% endif %}>Track title</option>
+            <option value="artist" {% if sort_by == "artist" %}selected{% endif %}>Artist</option>
+        </select>
+        <button type="submit" class="btn-search">Apply</button>
+    </form>
+
+    {% if tracks %}
+    <div class="track-list">
+        {% for track in tracks %}
+        <div class="track-container">
+            {% if track.image_url %}
+            <div class="track-image-thumb">
+                <img src="{{ track.image_url }}" alt="{{ track.title }}">
+            </div>
+            {% endif %}
+            <div class="track-details">
+                <h3>
+                    {% if track.spotifyId %}
+                    <a class="track-title-link" href="{{ url_for('track', track_id=track.spotifyId) }}">{{ track.title }}</a>
+                    {% else %}
+                    {{ track.title }}
+                    {% endif %}
+                </h3>
+                <p><strong>Artists:</strong> {{ track.artists }}</p>
+                {% if track.url %}
+                <a class="btn-spotify" href="{{ track.url }}" target="_blank" rel="noopener noreferrer">
+                    Listen on Spotify
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-playlist">
+        {% if query %}No tracks match your search.{% else %}No tracks in this playlist.{% endif %}
+    </p>
+    {% endif %}
+
+    {% if total_pages > 1 %}
+    <nav class="pagination" aria-label="Track pages">
+        {% if page > 1 %}
+        <a class="btn-view" href="{{ url_for('view_local_playlist', playlist_id=playlist.id, page=page - 1, q=query, sort=sort_by) }}">Previous</a>
+        {% endif %}
+        <span>Page {{ page }} of {{ total_pages }}</span>
+        {% if page < total_pages %}
+        <a class="btn-view" href="{{ url_for('view_local_playlist', playlist_id=playlist.id, page=page + 1, q=query, sort=sort_by) }}">Next</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

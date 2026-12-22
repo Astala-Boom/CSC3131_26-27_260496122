@@ -76,6 +76,19 @@ def create_db():
     conn.commit()
     conn.close()
 
+    migrate_db()
+
+
+def migrate_db():
+    conn = db_connection()
+    try:
+        columns = conn.execute("PRAGMA table_info(track)").fetchall()
+        if "spotifyId" not in {column["name"] for column in columns}:
+            conn.execute("ALTER TABLE track ADD COLUMN spotifyId VARCHAR(255)")
+        conn.commit()
+    finally:
+        conn.close()
+
 def add_user(
     username: str,
     email: str,

@@ -1,0 +1,2 @@
+- quand trop de tracks dans un playlist / trop de playlist dans la page du compte user, faire des steps de 25 tracks / playlist
+- rajouter un systeme de tri de tracks / recherche de track dans playlist

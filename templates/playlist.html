@@ -35,8 +35,21 @@
 
     <div class="playlist-heading">
         <h2>Tracks</h2>
-        <span>{{ tracks|length }} tracks loaded</span>
+        <span>{{ tracks|length }} shown / {{ track_count }} matches</span>
     </div>
+
+    <form action="{{ url_for('spotify_playlist', playlist_id=playlist_data.id) }}" method="GET"
+        class="playlist-tools">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search tracks, artists, or albums"
+            aria-label="Search tracks, artists, or albums">
+        <select name="sort" aria-label="Sort tracks">
+            <option value="added" {% if sort_by == "added" %}selected{% endif %}>Playlist order</option>
+            <option value="title" {% if sort_by == "title" %}selected{% endif %}>Track title</option>
+            <option value="artist" {% if sort_by == "artist" %}selected{% endif %}>Artist</option>
+            <option value="album" {% if sort_by == "album" %}selected{% endif %}>Album</option>
+        </select>
+        <button type="submit" class="btn-search">Apply</button>
+    </form>
 
     {% if tracks %}
 
@@ -56,7 +69,11 @@
 
             <div class="track-details">
 
+                {% if track.id %}
+                <h3><a class="track-title-link" href="{{ url_for('track', track_id=track.id) }}">{{ track.title }}</a></h3>
+                {% else %}
                 <h3>{{ track.title }}</h3>
+                {% endif %}
 
                 <p>
                     <strong>Artists:</strong>
@@ -72,6 +89,24 @@
                 <a href="{{ track.url }}" class="btn-spotify" target="_blank" rel="noopener noreferrer">
                     Listen on Spotify
                 </a>
+                {% endif %}
+
+                {% if track.id %}
+                <a href="{{ url_for('track', track_id=track.id) }}" class="btn-view">
+                    View track and editions
+                </a>
+                {% endif %}
+
+                {% if total_pages > 1 %}
+                <nav class="pagination" aria-label="Track pages">
+                    {% if page > 1 %}
+                    <a class="btn-view" href="{{ url_for('spotify_playlist', playlist_id=playlist_data.id, page=page - 1, q=query, sort=sort_by) }}">Previous</a>
+                    {% endif %}
+                    <span>Page {{ page }} of {{ total_pages }}</span>
+                    {% if page < total_pages %}
+                    <a class="btn-view" href="{{ url_for('spotify_playlist', playlist_id=playlist_data.id, page=page + 1, q=query, sort=sort_by) }}">Next</a>
+                    {% endif %}
+                </nav>
                 {% endif %}
 
             </div>

@@ -43,8 +43,75 @@ No data
         <a class="btn-spotify" href="{{ track.url }}" target="_blank" rel="noopener noreferrer">
             Listen on Spotify
         </a>
+        <a class="btn-discogs" href="{{ track.discogs_search_url }}" target="_blank"
+            rel="noopener noreferrer">
+            Search this track on Discogs
+        </a>
+
+        <div class="spotify-player">
+            <iframe
+                src="https://open.spotify.com/embed/track/{{ track.id }}"
+                width="100%" height="152" frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        {% if local_playlists %}
+        <form action="" method="POST" class="add-track-form" id="add-track-form">
+            <label for="playlist-select"><strong>Add to local playlist:</strong></label>
+            <select id="playlist-select" name="playlist_id" class="login-form-content">
+                {% for playlist in local_playlists %}
+                <option value="{{ playlist.id }}">{{ playlist.title }}</option>
+                {% endfor %}
+            </select>
+            <input type="hidden" name="track_id" value="{{ track.id }}">
+            <button type="submit" class="btn-search">Add track</button>
+        </form>
+        <script>
+            document.getElementById("playlist-select").addEventListener("change", function () {
+                document.getElementById("add-track-form").action =
+                    "/local-playlists/" + this.value + "/tracks";
+            });
+            document.getElementById("add-track-form").action =
+                "/local-playlists/" + document.getElementById("playlist-select").value + "/tracks";
+        </script>
+        {% endif %}
     </div>
 
+</div>
+
+<div class="playlist-tracks">
+    <div class="playlist-heading">
+        <h2>Physical editions</h2>
+        <span>Powered by Discogs</span>
+    </div>
+
+    {% if physical_editions %}
+    <div class="track-list">
+        {% for edition in physical_editions %}
+        <div class="track-container">
+            {% if edition.cover %}
+            <div class="track-image-thumb">
+                <img src="{{ edition.cover }}" alt="{{ edition.title }}">
+            </div>
+            {% endif %}
+            <div class="track-details">
+                <h3>{{ edition.title }}</h3>
+                {% if edition.year %}<p><strong>Year:</strong> {{ edition.year }}</p>{% endif %}
+                <p><strong>Formats:</strong> {{ edition.formats|join(", ") }}</p>
+                {% if edition.url %}
+                <a class="btn-discogs" href="{{ edition.url }}" target="_blank" rel="noopener noreferrer">
+                    View on Discogs
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-playlist">No physical editions were found on Discogs.</p>
+    {% endif %}
 </div>
 {% else %}
 <p class="error">The selected track does not exist</p>

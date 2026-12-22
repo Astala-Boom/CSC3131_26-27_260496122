@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Search results{% endblock %}
+
+{% block content %}
+<div class="search-results">
+    <h1>Search results for “{{ query }}”</h1>
+
+    <section class="playlist-tracks">
+        <div class="playlist-heading">
+            <h2>Tracks</h2>
+            <span>{{ tracks|length }} results</span>
+        </div>
+        {% if tracks %}
+        <div class="track-list">
+            {% for track in tracks %}
+            <article class="track-container">
+                {% if track.image %}
+                <div class="track-image-thumb">
+                    <img src="{{ track.image }}" alt="Cover of {{ track.title }}">
+                </div>
+                {% endif %}
+                <div class="track-details">
+                    <h3><a class="track-title-link" href="{{ url_for('track', track_id=track.id) }}">{{ track.title }}</a></h3>
+                    <p><strong>Artists:</strong> {{ track.artists }}</p>
+                    <p><strong>Album:</strong> {{ track.album }}</p>
+                    <a class="btn-view" href="{{ url_for('track', track_id=track.id) }}">View track and editions</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-playlist">No tracks found.</p>
+        {% endif %}
+    </section>
+
+    <section class="playlist-tracks">
+        <div class="playlist-heading">
+            <h2>Playlists</h2>
+            <span>{{ playlists|length }} results</span>
+        </div>
+        {% if playlists %}
+        <div class="track-list">
+            {% for playlist in playlists %}
+            <article class="track-container">
+                {% if playlist.image %}
+                <div class="track-image-thumb">
+                    <img src="{{ playlist.image }}" alt="Cover of {{ playlist.name }}">
+                </div>
+                {% endif %}
+                <div class="track-details">
+                    <h3>{{ playlist.name }}</h3>
+                    <p><strong>Owner:</strong> {{ playlist.owner }}</p>
+                    <a class="btn-view" href="{{ url_for('spotify_playlist', playlist_id=playlist.id) }}">View tracks</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-playlist">No playlists found.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

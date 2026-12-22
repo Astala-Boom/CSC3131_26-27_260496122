@@ -1,32 +1,130 @@
 {% extends "base.html" %}
 
-{% block title %}
-Account
-{% endblock %}
-
-{% block header %}
-<h2>Your account</h2>
-{% endblock %}
+{% block title %}Account{% endblock %}
 
 {% block content %}
-<div class="track-container account-box">
+<section class="account-page">
+    <h1>Your account</h1>
 
-    <div class="placeholder-thumb" style="font-size: 2.5rem;">
-        <span>👤</span>
+    <div class="account-grid">
+        <section class="account-card">
+            <div class="account-avatar" aria-hidden="true">👤</div>
+            <div class="track-details">
+                <h2>{{ user.userName }}</h2>
+                <p><strong>Account ID:</strong> {{ user.id }}</p>
+                <p><strong>First name:</strong> {{ user.firstName or "Not provided" }}</p>
+                <p><strong>Last name:</strong> {{ user.lastName or "Not provided" }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Role:</strong> {{ user.role }}</p>
+            </div>
+        </section>
+
+        <section class="account-card spotify-account-card">
+            <div class="track-details">
+                <h2>Spotify</h2>
+                {% if spotify_connected %}
+                <p>Your Spotify account is connected.</p>
+                {% else %}
+                <p>Connect Spotify to access private and collaborative playlists.</p>
+                <a class="btn-spotify" href="{{ url_for('spotify_connect') }}">Connect Spotify</a>
+                {% endif %}
+            </div>
+        </section>
     </div>
 
-    <div class="track-details">
-        <h3>{{ user.userName }}</h3>
-        <p><strong>Account ID:</strong> {{ user.id }}</p>
-        <p><strong>First Name:</strong> {{ user.firstName }}</p>
-        <p><strong>Last Name:</strong> {{ user.lastName }}</p>
-        <p><strong>Email:</strong> {{ user.email }}</p>
-        <p><strong>Role:</strong> {{ user.role }}</p>
+    <div class="account-playlists-grid">
+        <section class="account-playlist-panel">
+            <div class="playlist-heading">
+                <h2>My local playlists</h2>
+                <span>{{ local_total }} playlists</span>
+            </div>
+
+            <form action="{{ url_for('create_local_playlist') }}" method="POST" class="playlist-form">
+                <input class="input_track" type="text" name="title" placeholder="New playlist name" required>
+                <button type="submit" class="btn-search">Create</button>
+            </form>
+
+            {% for playlist in local_playlists %}
+            <div class="track-container local-playlist-card">
+                <div class="track-details">
+                    <h3>{{ playlist.title }}</h3>
+                    <p>{{ playlist.track_count }} tracks</p>
+                    <div class="track-actions">
+                        <a class="btn-view" href="{{ url_for('view_local_playlist', playlist_id=playlist.id) }}">Open</a>
+                        <form action="{{ url_for('delete_local_playlist', playlist_id=playlist.id) }}" method="POST"
+                            onsubmit="return confirm('Delete this local playlist?');">
+                            <button type="submit" class="btn-logout">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p class="empty-playlist">No local playlists yet.</p>
+            {% endfor %}
+
+            {% if local_total_pages > 1 %}
+            <nav class="pagination" aria-label="Local playlist pages">
+                {% if local_page > 1 %}
+                <a class="btn-view" href="{{ url_for('account', local_page=local_page - 1, spotify_page=spotify_page) }}">Previous</a>
+                {% endif %}
+                <span>Page {{ local_page }} of {{ local_total_pages }}</span>
+                {% if local_page < local_total_pages %}
+                <a class="btn-view" href="{{ url_for('account', local_page=local_page + 1, spotify_page=spotify_page) }}">Next</a>
+                {% endif %}
+            </nav>
+            {% endif %}
+        </section>
+
+        <section class="account-playlist-panel">
+            <div class="playlist-heading">
+                <h2>My Spotify playlists</h2>
+                <span>{{ spotify_total }} playlists</span>
+            </div>
+
+            {% if not spotify_connected %}
+            <p>Connect your Spotify account to see your playlists.</p>
+            <a class="btn-spotify" href="{{ url_for('spotify_connect') }}">Connect Spotify</a>
+            {% elif spotify_playlists %}
+            {% for playlist in spotify_playlists %}
+            <article class="track-container spotify-playlist-card">
+                {% if playlist.image %}
+                <div class="spotify-playlist-image">
+                    <img src="{{ playlist.image }}" alt="Cover of {{ playlist.name }}">
+                </div>
+                {% endif %}
+                <div class="track-details">
+                    <h3>{{ playlist.name }}</h3>
+                    <p>{{ playlist.track_count }} tracks</p>
+                    <div class="track-actions">
+                        <a class="btn-view" href="{{ url_for('spotify_playlist', playlist_id=playlist.id) }}">Open</a>
+                        {% if playlist.url %}
+                        <a class="link-spotify" href="{{ playlist.url }}" target="_blank"
+                            rel="noopener noreferrer">Spotify</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+            {% else %}
+            <p class="empty-playlist">No Spotify playlists found.</p>
+            {% endif %}
+
+            {% if spotify_total_pages > 1 %}
+            <nav class="pagination" aria-label="Spotify playlist pages">
+                {% if spotify_page > 1 %}
+                <a class="btn-view" href="{{ url_for('account', local_page=local_page, spotify_page=spotify_page - 1) }}">Previous</a>
+                {% endif %}
+                <span>Page {{ spotify_page }} of {{ spotify_total_pages }}</span>
+                {% if spotify_page < spotify_total_pages %}
+                <a class="btn-view" href="{{ url_for('account', local_page=local_page, spotify_page=spotify_page + 1) }}">Next</a>
+                {% endif %}
+            </nav>
+            {% endif %}
+        </section>
     </div>
 
-</div>
-
-<div class="navigation">
-    <a class="btn-logout" href="{{ url_for('logout') }}">Log Out</a>
-</div>
+    <div class="navigation">
+        <a class="btn-logout" href="{{ url_for('logout') }}">Log Out</a>
+    </div>
+</section>
 {% endblock %}
