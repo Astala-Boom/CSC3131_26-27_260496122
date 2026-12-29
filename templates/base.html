@@ -12,6 +12,7 @@
 </head>
 
 <body>
+    <!-- Shared navigation is displayed on every page. -->
     <header class="top-navbar">
         <div class="navbar-left">
             <a href="{{ url_for('home') }}">
@@ -37,10 +38,12 @@
     </header>
 
     <main class="main-content">
+        <!-- Child templates replace this block with page-specific content. -->
         {% block content %}{% endblock %}
     </main>
 
     <footer class="bottom-footer">
+        <!-- Child templates can override the default footer. -->
         {% block footer %}
         <div class="footer-container">
             <div class="footer-spacer"></div>

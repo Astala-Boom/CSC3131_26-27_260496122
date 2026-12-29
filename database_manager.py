@@ -1,3 +1,5 @@
+"""SQLite database setup and operations for Romeo."""
+
 import sqlite3
 import os
 from typing import Literal
@@ -10,6 +12,7 @@ DB_PATH = os.path.join(DB_DIR, "database.sqlite")
 
 
 def db_connection():
+    """Open a database connection with foreign keys enabled and row dictionaries."""
     os.makedirs(DB_DIR, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -17,9 +20,9 @@ def db_connection():
     return conn
 
 
-#Creates the SQLite database.
 def create_db():
-    creation_querries = ["""
+    """Create the application tables when they do not already exist."""
+    creation_queries = ["""
         CREATE TABLE IF NOT EXISTS user (
         id INTEGER PRIMARY KEY,
         userName VARCHAR(255) NOT NULL,
@@ -68,9 +71,9 @@ def create_db():
         FOREIGN KEY (userId) REFERENCES user(id));"""
     ]
     conn = db_connection()
-    for querry in creation_querries:
+    for query in creation_queries:
         try:
-            conn.execute(querry)
+            conn.execute(query)
         except Exception as e:
             print(f"Could not create table: {e}")
     conn.commit()
@@ -80,6 +83,7 @@ def create_db():
 
 
 def migrate_db():
+    """Add columns required by newer application versions without rebuilding data."""
     conn = db_connection()
     try:
         columns = conn.execute("PRAGMA table_info(track)").fetchall()
@@ -97,6 +101,7 @@ def add_user(
     last_name: str | None = None,
     role: Literal["client", "admin"] = "client"
 ):
+    """Add a validated local account and return a success flag plus a message."""
     if role not in ("client", "admin"):
         return False, "Invalid role"
     conn = None
@@ -127,13 +132,13 @@ def add_user(
         if conn is not None:
             conn.close()
 
-#Artists and Genres must be seperated by semicolumns:  <artist1>;<artist2>;<...>;<artistN>
 def add_track(
     title: str,
     artists: str,
     url: str,
     genres: str | None = None,
     image_url: str | None = None):
+    """Insert a track; artist and genre lists use semicolon separators."""
     try:
         conn = db_connection()
         conn.execute("""
@@ -146,10 +151,3 @@ def add_track(
     finally:
         conn.close()
 
-#Testing the BD
-#create_db()
-#add_user(username="Owner_260496122", first_name="Basile", last_name="Guémené", email="B.Guemene2@newcastle.ac.uk", password="azerty123", role='admin')
-#add_track(title="Move as One (Official Thunderdome 2025 Anthem)", artists="Nosferatu;The Playah", genres="Hardcore;Hardstyle", url="https://open.spotify.com/track/3uljsRfJgrU0WnAbKXOQdZ?si=1bff751f158c449e")
-#add_track(title="Loverdose", artists="Wanbs", url="https://open.spotify.com/track/6gb9RppaNsLof48ZTSYxhv?si=68c68cf416d6477e")
-#add_track(title="I Could Be The One (Avicii Vs. Nicky Romero - Radio Edit)", artists="Avicii;Nicky Romero", genres="progressive-house;electro-house;dance-pop",url="https://open.spotify.com/track/1sh6lL6cmlcwhqZKGiKBua?si=25d3453b37e64e59")
-#add_track(title="Liquor and Cigarettes (feat. ArrDee)", artists="Chase & Status;Hedex;ArrDee", genres="Drum&Bass;JumpUp", url="https://open.spotify.com/track/5etN0BsaiQlp0D6ltU4BX7?si=aad1597e82be41fa")

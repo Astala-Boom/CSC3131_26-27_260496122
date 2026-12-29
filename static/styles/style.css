@@ -1,3 +1,4 @@
+/* Global reset and page layout shared by every template. */
 * {
     margin: 0;
     padding: 0;
@@ -17,6 +18,7 @@ body {
     min-height: 100dvh;
 }
 
+/* Shared content, form, track, and navigation styles. */
 .error {
     color: red;
     margin-top: 20px;

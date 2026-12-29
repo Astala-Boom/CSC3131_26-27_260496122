@@ -1,3 +1,9 @@
+"""Flask web application for the Romeo music and playlist project.
+
+This module connects the SQLite account and playlist data with Spotify and
+Discogs APIs, exposes the public routes, and renders the Jinja templates.
+"""
+
 from flask import Flask, render_template, redirect, url_for, flash, request, session
 from dotenv import load_dotenv
 from spotipy.oauth2 import SpotifyClientCredentials, SpotifyOAuth
@@ -20,15 +26,14 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
-# Loading .env data
+# Load external service credentials and application settings.
 CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")
 CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
 REDIRECT_URI = os.getenv("REDIRECT_URI")
 SCOPE = "playlist-read-private playlist-read-collaborative"
 PAGE_SIZE = 25
 
-# Spotipy management
-#
+# Use client credentials for public Spotify catalog requests.
 auth_manager = SpotifyClientCredentials(
     client_id=CLIENT_ID, client_secret=CLIENT_SECRET
 )
@@ -38,6 +43,7 @@ create_db()
 
 
 def spotify_oauth():
+    """Create a new Spotify OAuth manager for a user-authorized session."""
     return SpotifyOAuth(
         client_id=CLIENT_ID,
         client_secret=CLIENT_SECRET,
@@ -49,6 +55,7 @@ def spotify_oauth():
 
 
 def user_spotify():
+    """Return a user-authenticated Spotify client, refreshing its token if needed."""
     token_info = session.get("spotify_token")
     if not token_info:
         return None
@@ -62,6 +69,7 @@ def user_spotify():
 
 
 def discogs_releases(artist, title):
+    """Search Discogs for physical releases matching an artist and track title."""
     token = os.getenv("DISCOGS_TOKEN")
     consumer_key = os.getenv("DISCOGS_CONSUMER_KEY")
     consumer_secret = os.getenv("DISCOGS_CONSUMER_SECRET")
@@ -134,6 +142,7 @@ def discogs_releases(artist, title):
 
 
 def discogs_web_search_url(artists, title):
+    """Build a Discogs web-search URL for a general artist and track search."""
     query = " ".join(part for part in (artists, title) if part)
     return "https://www.discogs.com/search/?" + urlencode(
         {"q": query, "type": "release"}
@@ -141,6 +150,7 @@ def discogs_web_search_url(artists, title):
 
 
 def spotify_resource_id(value, resource_type):
+    """Extract a Spotify track or playlist ID from a URL or Spotify URI."""
     match = re.search(
         rf"(?:open\.spotify\.com/(?:intl-[a-z]{{2}}/)?{resource_type}/|"
         rf"spotify:{resource_type}:)([a-zA-Z0-9]+)",
@@ -151,6 +161,7 @@ def spotify_resource_id(value, resource_type):
 
 
 def spotify_playlist_track(playlist_item):
+    """Convert a Spotify playlist item into a template-friendly track dictionary."""
     if not playlist_item:
         return None
     track = playlist_item.get("item") or playlist_item.get("track")
@@ -175,6 +186,7 @@ def spotify_playlist_track(playlist_item):
 
 
 def load_spotify_playlist(playlist_id, page=1, query="", sort_by="added"):
+    """Load a playlist and optionally filter or sort all of its tracks."""
     spotify = user_spotify() or sp
     results = spotify.playlist(playlist_id)
     item_collection = results.get("items")
@@ -266,6 +278,7 @@ def load_spotify_playlist(playlist_id, page=1, query="", sort_by="added"):
 
 
 def get_spotify_playlists(page=None):
+    """Load the connected user's Spotify playlists, with optional pagination."""
     spotify = user_spotify()
     if not spotify:
         return ([], 0) if page is not None else []
@@ -304,6 +317,7 @@ def get_spotify_playlists(page=None):
 
 
 def get_local_playlists(user_id, page=None):
+    """Fetch a user's SQLite playlists and include each playlist's track count."""
     conn = db_connection()
     try:
         query = """
@@ -324,6 +338,7 @@ def get_local_playlists(user_id, page=None):
 
 
 def count_local_playlists(user_id):
+    """Count the local playlists owned by one user."""
     conn = db_connection()
     try:
         return conn.execute(
@@ -334,31 +349,22 @@ def count_local_playlists(user_id):
         conn.close()
 
 
-# Logging to json managmenent
-# for handler in app.logger.handlers[:]:
-#    app.logger.removeHandler(handler)
-# logHandler = logging.StreamHandler()
-# formatter = jsonlogger.JsonFormatter('%(asctime)s %(name)s %(levelname)s %(message)s')
-# logHandler.setFormatter(formatter)
-#
-# app.logger.addHandler(logHandler)
-# app.logger.setLevel(logging.INFO)
-
-
 @app.route("/")
 @app.route("/home")
 def home():
-    # app.logger.info("Loading home page", extra={"user_ip": request.remote_addr})             ###if connected, show user id. Currently always show the IP adress
+    """Render the application landing page."""
     return render_template("home.html")
 
 
 @app.route("/favicon.ico")
 def favicon():
+    """Redirect the browser favicon request to the local SVG image."""
     return redirect(url_for("static", filename="images/romeo-icon.svg"))
 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    """Authenticate a local account and store its user ID in the session."""
     if request.method == "POST":
         email = request.form["email"]
         password = request.form["password"]
@@ -384,12 +390,14 @@ def login():
 
 @app.route("/logout")
 def logout():
+    """Clear the current session and return to the landing page."""
     session.clear()
     return redirect(url_for("home"))
 
 
 @app.route("/spotify/disconnect", methods=["POST"])
 def spotify_disconnect():
+    """Remove the Spotify OAuth token from the active local session."""
     if "user_id" not in session:
         return redirect(url_for("login"))
 
@@ -402,6 +410,7 @@ def spotify_disconnect():
 
 @app.route("/spotify/connect")
 def spotify_connect():
+    """Start Spotify OAuth after checking that the required credentials exist."""
     if "user_id" not in session:
         return redirect(url_for("login"))
     if not CLIENT_ID or not CLIENT_SECRET or not REDIRECT_URI:
@@ -412,6 +421,7 @@ def spotify_connect():
 
 @app.route("/callback")
 def spotify_callback():
+    """Exchange Spotify's authorization code for a token and save it in the session."""
     code = request.args.get("code")
     error = request.args.get("error")
     if error:
@@ -431,6 +441,7 @@ def spotify_callback():
 
 @app.route("/register", methods=["POST", "GET"])
 def register():
+    """Validate and create a new local user account."""
     if request.method == "POST":
         userName = request.form.get("userName", "").strip()
         firstName = request.form.get("firstName", "").strip()
@@ -438,7 +449,7 @@ def register():
         email = request.form.get("email", "").strip()
         password = request.form.get("password", "")
 
-        # Vérification des champs
+        # Validate required fields and basic account constraints.
         if not userName or not email or not password:
             return render_template(
                 "register.html", error="Please fill in all required fields"
@@ -470,6 +481,7 @@ def register():
 
 @app.route("/account")
 def account():
+    """Render account details and paginated local and Spotify playlists."""
     if "user_id" not in session:
         return redirect(url_for("login"))
 
@@ -534,6 +546,7 @@ def account():
 
 @app.route("/track", methods=["POST"])
 def search_track():
+    """Validate a submitted Spotify track link and redirect to its detail page."""
     url = request.form.get("track_url", "")
 
     match = re.search(
@@ -552,6 +565,7 @@ def search_track():
 
 @app.route("/track/<track_id>")
 def track(track_id):
+    """Display Spotify metadata and matching physical releases for one track."""
     try:
         results = sp.track(track_id, market="GB")
 
@@ -603,6 +617,7 @@ def track(track_id):
 
 @app.route("/playlist", methods=["POST"])
 def get_foreign_playlist():
+    """Validate a submitted Spotify playlist link and redirect to its view."""
     url = request.form.get("playlist_url", "").strip()
     playlist_id = spotify_resource_id(url, "playlist")
     if not playlist_id:
@@ -613,6 +628,7 @@ def get_foreign_playlist():
 
 @app.route("/spotify/playlist/<playlist_id>")
 def spotify_playlist(playlist_id):
+    """Display and paginate a Spotify playlist with search and sorting controls."""
     query = request.args.get("q", "").strip()[:100]
     sort_by = request.args.get("sort", "added")
     if sort_by not in ("added", "title", "artist", "album"):
@@ -645,6 +661,7 @@ def spotify_playlist(playlist_id):
 
 @app.route("/search", methods=["GET", "POST"])
 def search_catalog():
+    """Search Spotify tracks and playlists or resolve a pasted Spotify resource link."""
     query = (
         request.form.get("query", "").strip()
         if request.method == "POST"
@@ -743,6 +760,7 @@ def search_catalog():
 
 @app.route("/playlists/search", methods=["GET", "POST"])
 def search_playlists():
+    """Forward playlist searches to the shared catalog search route."""
     query = (
         request.form.get("query", "").strip()
         if request.method == "POST"
@@ -753,6 +771,7 @@ def search_playlists():
 
 @app.route("/local-playlists/create", methods=["POST"])
 def create_local_playlist():
+    """Create a SQLite playlist owned by the authenticated user."""
     if "user_id" not in session:
         return redirect(url_for("login"))
     title = request.form.get("title", "").strip()
@@ -775,6 +794,7 @@ def create_local_playlist():
 
 @app.route("/local-playlists/<int:playlist_id>/delete", methods=["POST"])
 def delete_local_playlist(playlist_id):
+    """Delete a local playlist and its track links when owned by the user."""
     if "user_id" not in session:
         return redirect(url_for("login"))
 
@@ -797,6 +817,7 @@ def delete_local_playlist(playlist_id):
 
 @app.route("/local-playlists/<int:playlist_id>")
 def view_local_playlist(playlist_id):
+    """Show one local playlist with filtering, sorting, and pagination."""
     if "user_id" not in session:
         return redirect(url_for("login"))
 
@@ -867,6 +888,7 @@ def view_local_playlist(playlist_id):
 
 @app.route("/local-playlists/<int:playlist_id>/tracks", methods=["POST"])
 def add_track_to_local_playlist(playlist_id):
+    """Resolve and add a Spotify track to an owned local playlist."""
     if "user_id" not in session:
         return redirect(url_for("login"))
 

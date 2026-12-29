@@ -44,3 +44,8 @@ keeps the SQLite database in a persistent volume.
 4. Open [http://localhost:8000](http://localhost:8000).
 5. Press `Ctrl+C` to stop the app. Run `docker compose down` to remove its container;
    the database volume remains. `docker compose down --volumes` also deletes that data.
+
+## Developer documentation
+
+The Python modules, database schema, routes, configuration, and maintenance
+instructions are described in [Python code documentation](docs/PYTHON_DOCUMENTATION.md).
